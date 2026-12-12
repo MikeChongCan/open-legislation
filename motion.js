@@ -162,11 +162,11 @@ export function switchMotion(layer) {
       );
     });
     layer.querySelectorAll("path").forEach((path, i) => {
-      path.setAttribute("pathLength", "1");
+      const length = path.getTotalLength();
       path.animate(
         [
-          { strokeDasharray: "1", strokeDashoffset: 1 },
-          { strokeDasharray: "1", strokeDashoffset: 0 },
+          { strokeDasharray: String(length), strokeDashoffset: length },
+          { strokeDasharray: String(length), strokeDashoffset: 0 },
         ],
         { ...timing, delay: 12 * i },
       );

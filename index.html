@@ -39,6 +39,13 @@
         <span class="wordmark">Open Legislation</span>
       </div>
       <nav>
+        <select id="language" aria-label="Language">
+          <option lang="en" value="en">English</option>
+          <option lang="zh-TW" value="zh-TW">繁體中文</option>
+          <option lang="es" value="es">Español</option>
+          <option lang="de" value="de">Deutsch</option>
+          <option lang="fr" value="fr">Français</option>
+        </select>
         <button type="button" id="directory">Legislators</button>
         <button type="button" id="method">Methodology</button>
         <button type="button" id="search">
@@ -57,7 +64,7 @@
               stroke="currentColor"
               stroke-width="1.2"
             /></svg
-          >Search<kbd>/</kbd>
+          ><span>Search</span><kbd>/</kbd>
         </button>
       </nav>
     </header>
@@ -72,9 +79,11 @@
         <hr />
         <p class="label">Funding sources</p>
         <div id="sources"></div>
+        <div id="key"></div>
       </aside>
       <section id="map" aria-label="Contribution network"></section>
     </main>
+    <section id="outside"></section>
     <section id="roster">
       <small id="count"></small>
       <h2>More legislators</h2>

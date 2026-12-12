@@ -266,3 +266,13 @@ The map shows all 77 campaigns on one page. It uses the five organizations with 
 Run `python3 scripts/preview.py` to reconcile the receipts and rebuild `people.json`. Serve the repository locally with `python3 -m http.server 8000 --bind 127.0.0.1`. The static site includes a bundled renderer. To rebuild it, install `three@0.187.0` and `esbuild@0.28.2` locally and run `npx esbuild scripts/scene.mjs --bundle --format=esm --minify --outfile=scene.js`.
 
 The [Rail Island Capitol](https://factory.railisland.com/model/proc-building-us-capitol/) is CC0. [Congressional portraits](https://github.com/unitedstates/images) are mapped by Bioguide ID in [portraits.csv](data/portraits.csv). Street geometry comes from [DC GIS](https://opendata.dc.gov/). The map uses Three.js, Simple Icons, Inter, Source Serif 4 and IBM Plex Mono. Licenses are under `assets/`.
+
+### Languages and funding links
+
+English is the default HTML language. Select English, Traditional Chinese, Spanish, German or French in the header. The selection stays in the URL and browser storage. Use [Traditional Chinese](https://mikechongcan.github.io/open-legislation/?lang=zh-TW), [Spanish](https://mikechongcan.github.io/open-legislation/?lang=es), [German](https://mikechongcan.github.io/open-legislation/?lang=de) or [French](https://mikechongcan.github.io/open-legislation/?lang=fr) for a direct link. The research report and source files remain in English.
+
+Run `npm ci && npm run build` after editing the ICU messages under `locales/`. This checks keys and placeholders and bundles the Lingui runtime and catalogs into `lingui.js` for static hosting.
+
+Hover over a portrait or focus it with the keyboard to see links to the selected sources. A dashed line identifies an individual donor's reported employer. A solid line identifies a tracked PAC payment. A campaign can have both. The individual donor made the contribution. The employer label does not establish corporate direction. Open a profile for the amounts and FEC receipt search.
+
+The independent advertising panel shows selected 2025–26 transfers and support expenditures from sections above. Individual transfers, advertising and campaign receipts have separate totals. Rebuild `network.json` alongside `people.json` with `python3 scripts/preview.py`.

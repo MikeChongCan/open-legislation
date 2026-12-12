@@ -1,6 +1,7 @@
 """Build the static campaign map from the public tables."""
 import csv
 import json
+from decimal import Decimal
 from pathlib import Path
 
 site = Path(__file__).resolve().parents[1]
@@ -29,3 +30,24 @@ for row in rows:
 
 assert sum(len(row['entries']) for row in rows) == len(receipts)
 (site / 'people.json').write_text(json.dumps(rows, separators=(',', ':')))
+
+# Preserve separate accounts for committee transfers and independent ads.
+
+network = read('open-network')
+support = read('open-spending')
+paths = []
+for spender, name in [('C00916692', 'American Mission'), ('C00923417', 'Think Big')]:
+    transfers = [t for t in network if t['Source'] == 'C00916114'
+                 and t['Destination'] == spender]
+    ads = []
+    for row in rows:
+        records = [t for t in support if t['CandidateID'] == row['CandidateID']
+                   and t['SpenderID'] == spender and t['SupportOrOppose'] == 'S']
+        if records:
+            assert len({t['TransactionID'] for t in records}) == len(records)
+            ads.append(dict(id=row['CandidateID'],
+                            usd=str(sum(Decimal(t['USD']) for t in records))))
+    paths.append(dict(id=spender, name=name, usd=sum(int(t['USD']) for t in transfers), ads=ads))
+funding = sum(int(t['USD']) for t in network if t['Source'] == 'A16Z CAPITAL MANAGEMENT LLC'
+              and t['Destination'] == 'C00916114')
+(site / 'network.json').write_text(json.dumps(dict(funding=funding, paths=paths), indent=2))

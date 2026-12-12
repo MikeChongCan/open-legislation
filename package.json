@@ -1,0 +1,13 @@
+{
+  "name": "open-legislation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/localize.mjs"
+  },
+  "dependencies": {
+    "@lingui/core": "6.13.0",
+    "@lingui/message-utils": "6.13.0",
+    "esbuild": "0.28.2"
+  }
+}
