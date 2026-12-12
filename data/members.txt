@@ -1,0 +1,29 @@
+S6VA00093 Mark Warner
+S4SD00049 Mike Rounds
+S6RI00163 Jack Reed
+S6NE00129 Pete Ricketts
+S2PA00661 Dave McCormick
+S6MD03441 Chris Van Hollen
+S4DE00060 Lisa Blunt Rochester
+S0TN00169 Bill Hagerty
+S4AZ00139 Ruben Gallego
+S8ND00120 Kevin Cramer
+S6NV00200 Catherine Cortez Masto
+S4IN00196 Jim Banks
+S2AL00145 Katie Britt
+S4NC00162 Thom Tillis
+S4OH00192 Bernie Moreno
+S0GA00559 Raphael Warnock
+S4MD00327 Angela Alsobrooks
+S0WY00137 Cynthia Lummis
+S8ID00027 Mike Crapo
+S2MA00170 Elizabeth Warren
+S4LA00065 John Kennedy
+S4NJ00466 Andy Kim
+S4SC00240 Tim Scott
+H6NJ05171 Josh Gottheimer
+H4MI04126 John Moolenaar
+H6FL18097 Brian Mast
+H0AR01083 Rick Crawford
+H8NY06048 Gregory Meeks
+H8CT04172 Jim Himes

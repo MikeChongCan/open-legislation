@@ -1,0 +1,23 @@
+# Lean 和本地工作文件
+/.lake/
+/.scratch/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Python 和可视化工具
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# FEC 原始申报和下载缓存
+/raw/
+/data/raw/
+/downloads/
+*.fec
+*.zip
+itcont*.txt
+itpas2.txt
