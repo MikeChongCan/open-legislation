@@ -8,6 +8,8 @@ The filings establish overlap. They do not show that a company directed the dona
 
 [29 lawmakers](data/comparison.csv) · [Company comparison](data/summary.csv) · [FEC transactions](data/ledger.csv) · [Supplemental filings](data/filings.csv) · [Microsoft history](data/microsoft.csv) · [Lean checks](Capture/Amounts.lean)
 
+[Open-model advocates, the committee vote and outside spending](#5-who-backs-open-models-and-where-does-the-money-go)
+
 ## 1. Who acted, and when?
 
 Solid arrows show documented actions. Dashed arrows show policy positions. Campaign committees received the contributions.
@@ -147,24 +149,106 @@ flowchart LR
 
 **Why published totals differ.** [Kevin Bass](https://x.com/kevinnbass/status/2128592676119351630) reported about $1.2 million across 19 senators, including broader fundraising organizations and lobbyists. [Kadoa](https://www.kadoa.com/congress/insights/ai-donations-huang-hearing) included principal committees and leadership PACs, reporting $578,600 from employees and $30,000 from the PAC. [BeInCrypto](https://beincrypto.com/anthropic-donations-senators-jensen-huang-hearing/) reported about $481,000 for principal accounts. These scopes differ. Treating the full $1.2 million as corporate payments to senators would misstate the evidence. We compared members and selected amounts with the [Bass dataset](https://github.com/kevinnbass/anthropic-network-money-congress/tree/c8b3e2bc655463bc95e607739c7b9117010b8b0a) and checked individual records independently.
 
-## 5. Assessing regulatory capture
+## 5. Who backs open models, and where does the money go?
+
+**The clearest financial overlap runs through Andreessen Horowitz (a16z).** Individuals listing the firm gave to members on both sides of an open-model vote, to TRACE sponsor Josh Gottheimer and to NVIDIA hearing participant Mike Rounds. Separately, A16Z Capital Management gave $50 million to a super PAC. Those payments went to different accounts and served different purposes. None of the filings reviewed identifies spending specifically to defeat TRACE.
+
+[77 lawmakers](data/open-models.csv) · [661 campaign entries](data/open-receipts.csv) · [Selected funding transfers](data/open-network.csv) · [Independent spending](data/open-spending.csv) · [Lean checks](Capture/OpenModels.lean)
+
+### Three different positions
+
+1. **Criticizing TRACE.** On December 10, Coin Center executive director Peter Van Valkenburgh raised constitutional concerns about anonymous publication and receipt of information. He said he had yet to see the text. Hugging Face CEO Clem Delangue asked Gottheimer for a meeting. The [archived exchange](https://sourcemap.news/story/2026-12-11/trace-act-model-download-registration/) establishes a critical reaction and a meeting request, respectively. I found no public statement in the reviewed material from NVIDIA, Microsoft, a16z or a federal legislator explicitly opposing H.R. 11301 by December 12.
+2. **Defending open weights generally.** NVIDIA, Microsoft, Meta, a16z, Hugging Face, GitHub and Mozilla signed the [open-weights letter](https://images.nvidia.com/pdf/Open-Weights-and-American-AI-Leadership.pdf). [a16z published its own policy case](https://a16z.com/asserting-american-leadership-in-open-source-ai/). [Reporting on a September 28 lobbying call](https://www.politico.com/news/2026/12/10/nvidia-microsoft-tech-execs-against-new-ai-rules-01203888) described NVIDIA and Microsoft organizing against proposed restrictions. That call predates TRACE. Access to weights alone does not guarantee the right to modify and redistribute a model.
+3. **Promoting US alternatives.** Rep. Gabe Evans introduced [H.R. 10152](https://www.govinfo.gov/content/pkg/BILLS-119hr10152ih/pdf/BILLS-119hr10152ih.pdf) on August 27. Its introduced text counts downloadable weights or a qualifying open license. Section 4 grants no power under this bill to ban or restrict open models. [Sen. Tom Cotton introduced the companion on December 10](https://www.cotton.senate.gov/news/press-releases/cotton-introduces-bill-to-accelerate-american-open-ai-model-development-and-adoption/) to compete with Chinese models. [Sen. Jim Banks advocated US open-source AI in August](https://www.banks.senate.gov/news/press-releases/sen-banks-calls-for-u-s-open-source-ai-leadership-to-counter-china/) and [questioned Huang in December](https://www.banks.senate.gov/news/press-releases/sen-banks-presses-nvidia-ceo-jensen-huang-at-senate-banking-committee-hearing-on-ai-export-controls/). A lawmaker can support domestic open weights and stricter foreign technology controls at the same time.
+
+### A measurable comparison
+
+The [September 16 House Energy and Commerce roll call](https://docs.house.gov/meetings/IF/IF00/20260916/119573/CRPT-119-IF00-Vote006-20260916.pdf) advanced H.R. 10152 by 26–21. The table covers the 47 recorded votes only. These are principal campaign committee entries dated January 1, 2025 through September 15, 2026. Individual rows use self-reported employers. PAC rows use the paying committee's disclosures.
+
+|Source in the FEC files|26 yes votes|21 no votes|
+|---|---:|---:|
+|a16z individuals|$106,000|$27,500|
+|Meta individuals|$13,582|$3,117|
+|Microsoft individuals|$7,000|$33,788|
+|NVIDIA individuals|$0|$2,000|
+|Anthropic individuals|$85,786|$114,361|
+|Microsoft PAC|$35,000|$37,000|
+|Meta PAC|$19,000|$21,000|
+|NVIDIA PAC|$0|$0|
+|Anthropic PAC|$11,500|$0|
+
+Ten of 26 yes voters and three of 21 no voters had positive a16z individual totals. Brett Guthrie received $21,000. Jay Obernolte and Jake Auchincloss each received $14,000 and voted differently. **Every recorded yes was Republican and every recorded no was Democratic.** This vote cannot separate party affiliation from a vote-specific relationship with donors. A no vote on this bill alone says little about support for open source in general.
+
+The same employer filter found no matches for Hugging Face, GitHub, Mozilla, Mistral AI, Ollama or the Linux Foundation across the 77 principal committees. This filter misses alternate spellings, unitemized donations, gifts through other accounts and lobbying. The zero for NVIDIA PAC is limited to the selected period and recipients.
+
+### The same names recur across issues
+
+```mermaid
+flowchart LR
+  E["Individuals listing a16z"] -->|106,000| Y["10 House yes voters"]
+  E -->|27,500| N["3 House no voters"]
+  E -->|7,000| G["Josh Gottheimer<br/>TRACE sponsor"]
+  E -->|21,000| R["Mike Rounds<br/>NVIDIA hearing"]
+  M["Individuals listing Meta"] -->|17,000| G
+  A["Individuals listing Anthropic"] -->|35,000| T["Tom Cotton<br/>Senate companion sponsor"]
+  A -->|61,600 bulk only| R
+  F["Marc Andreessen and Ben Horowitz"] -->|12,000 each| C["Cotton Majority Committee<br/>Joint fundraising"]
+```
+
+- **Cotton.** Marc Andreessen and Ben Horowitz each gave $8,333 in February and $3,667 in September 2025 to the [Cotton Majority Committee](https://www.fec.gov/data/committee/C00774703/?cycle=2026). Its $24,000 gross receipts cannot be assigned in full to Cotton's principal account. That account separately lists $35,000 from individuals reporting Anthropic, $2,500 from Anthropic PAC and $1,500 from Meta PAC.
+- **Evans.** The selected pre-vote records show $1,000 from an individual listing Meta. On October 21, Jobs and Democracy PAC reported spending against Evans totaling $599,445 for production and digital ads, filing 2037939. This happened **after** the committee vote. The filing identifies the electoral target and spending categories without establishing the bill as the reason.
+- **TRACE and NVIDIA.** Gottheimer also received $1,500 from Meta PAC and $2,500 from Microsoft PAC. No corresponding a16z, Meta, Microsoft or NVIDIA matches appeared for Moolenaar in this comparison. Across the original 23 senators, the employer filter found $9,936 for NVIDIA, $28,405 for Meta and $21,000 for a16z. All of the latter went to Rounds. These figures exclude joint allocations and supplemental filings.
+
+### Outside spending can point in opposite directions
+
+```mermaid
+flowchart TD
+  A["A16Z Capital Management"] -->|Two payments of 25 million| L["Leading the Future<br/>C00916114"]
+  B["Greg and Anna Brockman"] -->|12.5 million each| L
+  L -->|24.5 million| T["Think Big<br/>C00923417"]
+  L -->|22.5 million| M["American Mission<br/>C00916692"]
+  T -->|Support · 638,280.16| N["Rob Menendez · No"]
+  T -->|Support · 289,695.39| C["Yvette Clarke · No"]
+  M -->|Support · 259,682.32| O["Jay Obernolte · Yes"]
+  M -->|Support · 229,747.22| R["Mike Rounds"]
+  M -->|Support · 212,297.49| H["Bill Hagerty"]
+```
+
+The arrows show separate filings, not earmarked paths. [Leading the Future](https://www.fec.gov/data/committee/C00916114/?cycle=2026) reported two $25 million A16Z payments on August 22, 2025 and February 11, 2026. The partnership attribution memos for Andreessen and Horowitz describe the same money. Counting them again would double it. The Brockmans gave personally. Transfers to other committees and purchases of ads must also stay separate. These are selected flows, not a complete balance sheet.
+
+The recipients of favorable advertising include two no voters and one yes voter. No candidate received these sums as a campaign contribution. [Ad research](https://www.bellingcat.com/news/2026/11/02/ai-super-pacs-political-advertising/) illustrates why electoral spending by an AI-backed committee cannot automatically be classified as open-source advocacy. As a separate race comparison, the extract includes $8,042,236.57 in Think Big opposition entries targeting Alexander Bores in NY-12. He is outside the 77-member sample.
+
+**How amendments change the answer.** [Early reporting](https://newjerseyglobe.com/congress/all-of-a-sudden-the-ai-industry-is-spending-big-on-rob-menendez/amp/) put the Menendez ad buy near $662,000. Filing 1985950 replaced 1976666. Using only the five replacement entries gives $638,280.16. Adding both versions would incorrectly report $1,300,179.01. The [FEC explains why both appear](https://www.fec.gov/campaign-finance-data/independent-expenditures-file-description/).
+
+## 6. Assessing regulatory capture
 
 - **Evidence for concern.** Registration could raise costs for open-weight distribution. Donors and policy groups supporting tighter controls have contributed to campaigns or publicly praised lawmakers. Some donors overlap across chambers.
 - **Counterevidence.** Oversight preceded the first matching Moolenaar donation. Several critics had no matched contributions. Microsoft supported both cloud verification and an open-weights letter.
 - **Missing evidence.** The records do not establish that Amodei, Anthropic or Microsoft directed TRACE drafting, arranged questioning or secured legislative language in return for money. Draft histories, meeting records, lobbying instructions or restricted spending records could test those claims.
 - **Media funding.** [Tarbell lists Coefficient Giving](https://www.tarbellcenter.org/about) as a donor. A [Transformer editorial](https://www.transformernews.ai/p/jensen-huang-should-resign-nvidia-affair-megaspeed) called for Huang to resign on November 9. The institutional funding and editorial position are documented. No evidence reviewed establishes payment for that article. See the [editorial independence policy](https://www.tarbellcenter.org/editorial-independence).
 
-## 6. Reproducing the analysis
+## 7. Reproducing the analysis
 
 1. Match principal committees using the [candidate file](https://www.fec.gov/files/bulk-downloads/2026/cn26.zip). Read only itcont.txt from the [individual archive](https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip) to avoid duplicating date partitions. Include types 10, 15 and 15E with exact normalized employer matches. Exclude X memos and conduit-side 24T. Use 24K for [committee disbursements](https://www.fec.gov/files/bulk-downloads/2026/pas226.zip). Check unique FEC row IDs and keep negative reversals. Refunds were not fully traced. See [transaction codes](https://www.fec.gov/campaign-finance-data/transaction-type-code-descriptions/).
 2. The bulk snapshot dates to December 6. The script accepts dates from January 1, 2025 through December 9, 2026, subject to reporting lag. Selected [daily electronic filings](https://www.fec.gov/data/browse-data/?tab=filings) supplement SA11AI and SA12. Deduplicate by filing and transaction ID. Keep joint gross receipts, allocations, leadership PACs and outside ads separate. Zero means no match within scope. Employer fields are self-reported.
 3. data/summary.csv covers bulk data. data/comparison.csv separates supplements and attribution memos. Its amounts refer to Anthropic except for the last Microsoft PAC column. DailyArchive in data/filings.csv refers to the archive date, which may differ from signing. See [SHA-256 checksums](data/SHA256SUMS). The repository excludes large FEC archives.
 4. Research used OMP through Token Gate with Grok and two routes to the same DeepSeek model, as well as Claude Opus and agy. Original filing 2039153 resolved conflicting accounts of the additional $3,750 in October.
 
+### Open-model sample and corrections
+
+[Vote coding](data/open-vote.txt) follows the committee PDF, saved as vote.pdf for hashing. The sample combines the original 29 lawmakers, the 47 voters and Cotton. The new tables use bulk records only, without the earlier filing supplements. The exclusive cutoffs are September 16 for voters, December 10 for Cotton and December 9 for the original 29, all in 2026. December 9 is a common comparison cutoff, not the hearing date. The December 6 snapshot may omit later filings. The earlier $31,750 Moolenaar total includes $3,750 outside this bulk extract.
+
+The [extraction script](scripts/open_models.py) lists employer aliases and committee IDs. It reads [other committee transactions](https://www.fec.gov/files/bulk-downloads/2026/oth26.zip) and [independent expenditures](https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv) in addition to the three bulk inputs above. Spending uses dissemination date where present, otherwise expense date. It excludes filings identified as superseded by the same spender. S means support and O means oppose. Bores and the post-vote Evans example use the December 9 cutoff. FEC files change over time. Match the saved checksums before comparing results.
+
+**Correction.** The [candidate payment file](https://www.fec.gov/campaign-finance-data/contributions-committees-candidates-file-description/) has a candidate ID before the transaction ID. Correcting the column mapping restored the filing references and excluded two $5,000 SpaceX PAC memo entries for Bill Hagerty in filing 2010854. The original comparison now shows $10,000 instead of $20,000. No other original summary amount changed.
+
+Searches for this comparison used agy, Claude Opus, and OMP with Token Gate Grok and Kimi K3.1 Pro at low reasoning effort. The calculations use FEC records, independently of model estimates.
+
 Use Python 3 and Lean 4.36. With the included CSV files, run only the last two commands. A full rebuild requires cn26.zip, indiv26.zip, even-year pas214.zip through pas226.zip and the seven daily archives listed in scripts/filings.py. Example sources are https://www.fec.gov/files/bulk-downloads/2024/pas224.zip and https://www.fec.gov/files/bulk-downloads/electronic/20261022.zip.
 
 ```sh
 python3 scripts/audit.py "$FEC_DIR"
+python3 scripts/open_models.py "$FEC_DIR"
 python3 scripts/history.py "$FEC_DIR"
 python3 scripts/filings.py "$FEC_DIR"
 python3 scripts/checks.py

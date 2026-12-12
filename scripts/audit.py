@@ -43,7 +43,9 @@ def add(r,committee,org,source):
 
 for r in rows('pas226','itpas2'):
     if r[0] in pacs and r[15] in principal and r[5]=='24K':
-        add(r,r[15],pacs[r[0]],'PAC')
+        # Drop the extra CAND_ID so TRAN_ID, FILE_NUM and MEMO_CD align with itcont.
+        assert len(r)==22
+        add(r[:16]+r[17:],r[15],pacs[r[0]],'PAC')
 for r in rows('indiv26','itcont',re.compile(b'^(?:'+b'|'.join(k.encode() for k in names)+rb')\|')):
     if r[5] not in {'10','15','15E'}: continue
     employer=re.sub('[., ]','',r[11].upper())
