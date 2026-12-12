@@ -6,3 +6,5 @@
 
 # Preserve line endings from Python csv.writer
 *.csv -text whitespace=cr-at-eol
+
+/scene.js linguist-generated=true -whitespace

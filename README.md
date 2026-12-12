@@ -2,6 +2,8 @@
 
 **United States · December 12, 2026 · All amounts in US dollars**
 
+[Explore the interactive campaign map](https://mikechongcan.github.io/open-legislation/) · [Read the full report](https://mikechongcan.github.io/open-legislation/report.html)
+
 Rep. **John Moolenaar** connects the two inquiries. He helped lead the House investigation of NVIDIA and cosponsored a bill to require registration for some AI model downloads. Two donors who listed Anthropic as their employer each gave $7,000 to both Moolenaar and Sen. Mike Rounds on matching dates.
 
 The filings establish overlap. They do not show that a company directed the donations, wrote the bill, arranged the questioning, bought coverage or secured a policy concession.
@@ -256,3 +258,11 @@ lake build
 ```
 
 The [statutory model](Capture/Trace.lean) checks origin, thresholds and platform scope under the stated reading. The [amount proofs](Capture/Amounts.lean) check selected receipts and dates. A [counterexample](Capture/Reason.lean) holds the observed facts constant while varying the influence flag. Lean cannot establish the truth of filings, the legal interpretation or actual motives.
+
+### Interactive map
+
+The map shows all 77 campaigns on one page. It uses the five organizations with matches in the bulk ledger. Profiles separate individuals by reported employer from tracked PACs. The report covers supplemental records separately. The first six featured members introduce the two inquiries. Other matches are ordered by amount. Selecting one organization orders the whole sample by amount.
+
+Run `python3 scripts/preview.py` to reconcile the receipts and rebuild `people.json`. Serve the repository locally with `python3 -m http.server 8000 --bind 127.0.0.1`. The static site includes a bundled renderer. To rebuild it, install `three@0.187.0` and `esbuild@0.28.2` locally and run `npx esbuild scripts/scene.mjs --bundle --format=esm --minify --outfile=scene.js`.
+
+The [Rail Island Capitol](https://factory.railisland.com/model/proc-building-us-capitol/) is CC0. [Congressional portraits](https://github.com/unitedstates/images) are mapped by Bioguide ID in [portraits.csv](data/portraits.csv). Street geometry comes from [DC GIS](https://opendata.dc.gov/). The map uses Three.js, Simple Icons, Inter, Source Serif 4 and IBM Plex Mono. Licenses are under `assets/`.
