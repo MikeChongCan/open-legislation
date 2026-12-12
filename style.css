@@ -73,6 +73,43 @@ nav button {
   font-size: 14px;
   letter-spacing: 0.02em;
 }
+#github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  color: #d7dce4;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+#github img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+#github:hover {
+  color: var(--gold);
+}
+#github:hover img,
+#github:focus-visible img {
+  opacity: 1;
+}
+#github:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+  #github {
+    padding: 8px;
+  }
+  #github span {
+    display: none;
+  }
+}
 #search {
   display: inline-flex;
   align-items: center;
@@ -1096,6 +1133,9 @@ html:not(:lang(en)) h1 {
     width: 76px;
   }
   #search {
+    padding: 6px;
+  }
+  #github {
     padding: 6px;
   }
   .row,
