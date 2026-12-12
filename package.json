@@ -11,7 +11,8 @@
   "dependencies": {
     "@lingui/core": "6.13.0",
     "@lingui/message-utils": "6.13.0",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "posthog-js": "1"
   },
   "devDependencies": {
     "playwright-core": "1.66.0",
