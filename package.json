@@ -3,11 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/localize.mjs"
+    "build": "node scripts/localize.mjs",
+    "social": "node scripts/social.mjs"
   },
   "dependencies": {
     "@lingui/core": "6.13.0",
     "@lingui/message-utils": "6.13.0",
     "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
   }
 }

@@ -1,7 +1,7 @@
-// Hash routes for legislator profiles: ?lang=en&source=Microsoft#/legislators/<slug>
+// Static share pages and legacy hash links share the same in-page navigation.
 const ALL = "All sources";
 
-function slugify(member) {
+export function slugify(member) {
   return String(member)
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -12,7 +12,9 @@ function slugify(member) {
 }
 
 function profileSlug() {
-  const match = /^#\/legislators\/([^?#]+)$/.exec(location.hash);
+  const match =
+    /^#\/legislators\/([^?#]+)$/.exec(location.hash) ||
+    /^\/legislators\/([^/]+)\/?$/.exec(location.pathname);
   if (!match) return "";
   try {
     return decodeURIComponent(match[1]);
@@ -34,7 +36,7 @@ export function profileRoutes({
     const slug = slugify(person.Member);
     if (slug && !bySlug.has(slug)) bySlug.set(slug, person);
   }
-  const baseTitle = document.title;
+  const baseTitle = "Open Legislation";
   let entry = null;
 
   function hrefFor(person) {
@@ -45,7 +47,8 @@ export function profileRoutes({
     const src = source();
     if (src && src !== ALL) url.searchParams.set("source", src);
     else url.searchParams.delete("source");
-    url.hash = "/legislators/" + slugify(person.Member);
+    url.hash = "";
+    url.pathname = "/legislators/" + slugify(person.Member) + "/";
     return url.pathname + url.search + url.hash;
   }
 
@@ -62,11 +65,11 @@ export function profileRoutes({
     show(person);
   }
 
-  function stripHash() {
+  function returnToMap() {
     if (!profileSlug()) return;
     const url = new URL(location.href);
     url.hash = "";
-    history.replaceState(history.state, "", url.pathname + url.search);
+    history.replaceState(history.state, "", "/" + url.search);
   }
 
   function openProfile(person) {
@@ -78,10 +81,12 @@ export function profileRoutes({
   function sync() {
     const person = bySlug.get(profileSlug());
     if (person) {
+      if (location.hash)
+        history.replaceState(history.state, "", hrefFor(person));
       present(person, history.state?.profile ? "pushed" : "direct");
       return;
     }
-    stripHash();
+    returnToMap();
     if (!entry) return;
     entry = null;
     document.title = baseTitle;
@@ -95,7 +100,7 @@ export function profileRoutes({
     const previous = entry;
     entry = null;
     if (previous === "pushed") history.back();
-    else stripHash();
+    else returnToMap();
   });
   sync();
   return openProfile;

@@ -1,6 +1,6 @@
 import { policy } from "./policy.js";
 import { companyMark, connectMarks } from "./marks.js";
-import { profileRoutes } from "./routes.js";
+import { profileRoutes } from "./routes.js?v=1212c";
 import { leadership, drawConnections } from "./leaders.js?v=1212b";
 import { i18n } from "./lingui.js?v=1212b";
 const t = (id, values) => i18n._(id, values);
@@ -323,6 +323,7 @@ function render() {
       return `<g>${paths}</g>`;
     })
     .join("");
+  $("jump").href = location.search + "#roster";
   $("jump").textContent = t("jump", { count: rest.length }) + " ↓";
   $("count").textContent =
     label(source) +
