@@ -1,5 +1,6 @@
-# 研究约定
-- 用中文写结论。先读 README.md，保留可渲染的 Mermaid 图和原始来源。
-- 区分草案、正式提案与生效法律。分列个人、PAC、联合筹款和独立支出。
-- 金额写明币种、期间、账户和过滤规则。不得从捐款推定动机。
-- 修改后运行 lake build，复核图、表和正文。子目录另见各自 AGENTS.md。
+# Repository rules
+- Use English for all content, including reports, diagrams, comments, data labels and commits.
+- Read README.md first. Keep Mermaid diagrams renderable and cite primary sources.
+- Distinguish drafts, introduced bills and enacted laws. Separate individual contributions, PACs, joint fundraising and independent spending.
+- Give the currency, period, account and filters for each amount. Never infer motive from a donation alone.
+- Run python3 scripts/checks.py and lake build. Check the report against the tables. See each directory's AGENTS.md.

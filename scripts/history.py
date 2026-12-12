@@ -5,7 +5,7 @@ from collections import Counter
 counts=Counter()
 with open('data/microsoft.csv','w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f)
-    w.writerow('周期 主委员会 日期 美元 影像编号 申报编号 交易编号 备注'.split())
+    w.writerow('Cycle PrincipalCommitteeID Date USD ImageID FilingID TransactionID Memo'.split())
     for year in range(14,27,2):
         with zipfile.ZipFile(Path(sys.argv[1])/f'pas2{year}.zip') as z:
             for line in z.open('itpas2.txt'):

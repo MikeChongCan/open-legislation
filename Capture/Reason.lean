@@ -29,20 +29,12 @@ theorem totalBefore_cons_of_ge
   simp [totalBefore, hnot]
 
 /-!
-## 欠决定性（Underdetermination）形式反例
+## Why timing alone cannot establish influence
 
-下面的反例说明：仅凭“在投票日期之前存在正额捐款”这一可观测事实，
-无法在逻辑上推出“该捐款对投票行为产生了因果影响”。
-
-在两个可能世界 `worldInfluenced` 与 `worldIndependent` 中，
-所有可观测记录（捐款列表 `gifts`、投票日期 `voteDate`、投票行为 `votedYes`）完全一致，
-且在投票日之前确实存在正额捐款（`totalBefore > 0`），
-但不可直接观测的因果影响标记 `influenced : Bool` 却截然相反。
-
-请注意：这体现的是**证据对因果结论的欠决定性（underdetermination）**——
-即仅靠时间先后与捐款记录本身不足以唯一确定是否存在影响；
-它**既不构成对受捐者的“免责证明”（exoneration）**，
-**也不是对现实政治中是否存在监管俘获的“实证检验”（empirical verification）**。
+The two hypothetical worlds agree on donations, voting dates and votes.
+They differ only in whether a contribution influenced the vote. Both fit
+the observations because the model places no causal restriction on that flag.
+This illustrates the limits of the evidence. It cannot resolve any real case.
 -/
 
 /-- A minimal world combining observable records with an unobservable influence flag. -/

@@ -1,4 +1,4 @@
-# Lean 和本地工作文件
+# Lean and local files
 /.lake/
 /.scratch/
 .DS_Store
@@ -7,13 +7,13 @@
 .env.*
 !.env.example
 
-# Python 和可视化工具
+# Python and visualization tools
 __pycache__/
 *.py[cod]
 .venv/
 node_modules/
 
-# FEC 原始申报和下载缓存
+# Raw FEC filings and download caches
 /raw/
 /data/raw/
 /downloads/

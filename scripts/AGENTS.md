@@ -1,3 +1,3 @@
-# 脚本
-- 使用 Python 标准库。读取指定快照，检查重复记录和汇总金额。
-- 修改筛选条件时同步更新 README.md 和 Lean 检查。
+# Scripts
+- Use the Python standard library for data processing. Check the selected snapshot for duplicates and verify totals.
+- Update README.md and Lean checks when filters change.

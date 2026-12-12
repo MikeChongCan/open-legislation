@@ -49,8 +49,8 @@ for r in rows('indiv26','itcont',re.compile(b'^(?:'+b'|'.join(k.encode() for k i
     employer=re.sub('[., ]','',r[11].upper())
     for org in ['Anthropic','Microsoft','NVIDIA','OpenAI']:
         if employer in {org.upper()+s for s in ('','PBC','CORP','CORPORATION','INC','LLC')}:
-            add(r,r[0],org,'个人')
-write('ledger.csv','收款方 委员会 日期 机构 渠道 美元 捐方PAC或自报雇主 类型 选举 申报编号 交易编号 影像编号 FEC记录ID',sorted(ledger))
-cols=[(o,'个人') for o in ['Anthropic','Microsoft','NVIDIA','OpenAI']]+[(o,'PAC') for o in pacs.values()]
-write('summary.csv','候选人ID 收款方 委员会 '+' '.join(o+s for o,s in cols),
+            add(r,r[0],org,'Individual')
+write('ledger.csv','Recipient CommitteeID Date Organization Channel USD DonorPACOrReportedEmployer Type Election FilingID TransactionID ImageID FECRecordID',sorted(ledger))
+cols=[(o,'Individual') for o in ['Anthropic','Microsoft','NVIDIA','OpenAI']]+[(o,'PAC') for o in pacs.values()]
+write('summary.csv','CandidateID Recipient CommitteeID '+' '.join(o+s for o,s in cols),
       ([k,v,candidates[k]]+[counts[candidates[k],o,s] for o,s in cols] for k,v in members.items()))

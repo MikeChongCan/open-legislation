@@ -1,4 +1,4 @@
-﻿候选人ID,议员,主委员会,个人,PAC,补录,分配备注,个人-职业栏,分配备注-职业栏,微软PAC
+﻿CandidateID,Member,PrincipalCommitteeID,Individual,PAC,Supplemental,AllocationMemo,Individual-OccupationField,AllocationMemo-OccupationField,MicrosoftPAC
 S6VA00093,Mark Warner,C00438713,59500,2500,0,35000,0,0,5000
 S4SD00049,Mike Rounds,C00532465,61600,1500,0,41000,0,0,5000
 S6RI00163,Jack Reed,C00238907,47000,3500,0,0,0,0,10000

@@ -30,12 +30,12 @@ for day,files in reports.items():
                 if a[0]=='SA11AI' and a[42]=='X':continue
                 if (str(file),a[2]) in seen: continue
                 seen.add((str(file),a[2]))
-                typ='分配备注' if a[0]=='SA12' else '个人'
-                if not a[23].upper().startswith('ANTHROPIC'):typ+='-职业栏'
+                typ='AllocationMemo' if a[0]=='SA12' else 'Individual'
+                if not a[23].upper().startswith('ANTHROPIC'):typ+='-OccupationField'
                 rows.append([members[a[1]],a[1],a[19],typ,int(Decimal(a[20])),day,file,a[2],a[0],a[23],a[24]])
 with (D/'filings.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f)
-    w.writerow('收款方 委员会 日期 类型 美元 日包 申报编号 交易编号 行号 雇主 职业'.split())
+    w.writerow('Recipient CommitteeID Date Type USD DailyArchive FilingID TransactionID ScheduleLine Employer Occupation'.split())
     w.writerows(sorted(rows))
 c=Counter()
 for r in rows:c[r[0],r[3]]+=r[4]

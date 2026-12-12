@@ -1,4 +1,4 @@
-﻿候选人ID,收款方,委员会,Anthropic个人,Microsoft个人,NVIDIA个人,OpenAI个人,AnthropicPAC,MicrosoftPAC,NVIDIAPAC,GooglePAC,AmazonPAC,MetaPAC,SpaceXPAC
+﻿CandidateID,Recipient,CommitteeID,AnthropicIndividual,MicrosoftIndividual,NVIDIAIndividual,OpenAIIndividual,AnthropicPAC,MicrosoftPAC,NVIDIAPAC,GooglePAC,AmazonPAC,MetaPAC,SpaceXPAC
 S6VA00093,Mark Warner,C00438713,59500,500,3250,1000,2500,5000,0,7500,10000,0,0
 S4SD00049,Mike Rounds,C00532465,61600,7000,0,3500,1500,5000,0,10000,0,0,5000
 S6RI00163,Jack Reed,C00238907,47000,7000,0,0,3500,10000,0,7000,4000,7500,0

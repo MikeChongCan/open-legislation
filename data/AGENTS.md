@@ -1,3 +1,3 @@
-# 数据
-- 保留 FEC 委员会编号、申报编号、交易日期和来源。不要提交个人住址或原始大包。
-- 用 scripts 重建派生表。零只表示本次查询未匹配。
+# Data
+- Retain FEC committee IDs, filing numbers, dates and sources. Exclude home addresses and large raw archives.
+- Rebuild derived tables with the scripts. A zero means the query found no match.
