@@ -327,21 +327,21 @@ hr {
   width: 23px;
   filter: invert(1);
 }
-.logo strong {
+.logo .wordLogo {
   font: 600 12px Inter;
   letter-spacing: -1px;
 }
 .logo .all {
   font-size: 24px;
 }
-#sources button:nth-child(2) img {
+.logo[data-org="Anthropic"] img {
   filter: brightness(0) saturate(100%) invert(67%) sepia(33%) saturate(995%)
     hue-rotate(324deg);
 }
-#sources button:nth-child(5) img {
+.logo[data-org="Meta"] img {
   filter: invert(60%) sepia(60%) saturate(2500%) hue-rotate(190deg);
 }
-#sources button:nth-child(6) img {
+.logo[data-org="NVIDIA"] img {
   filter: invert(73%) sepia(92%) saturate(1000%) hue-rotate(34deg);
 }
 .ms {
@@ -1371,21 +1371,6 @@ dialog.card .profilePage h1 {
 .receipts summary {
   color: var(--gold);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .graph path {
-    animation: ink 0.55s ease-out;
-  }
-  @keyframes ink {
-    from {
-      stroke-dasharray: 600;
-      stroke-dashoffset: 600;
-    }
-    to {
-      stroke-dasharray: 600;
-      stroke-dashoffset: 0;
-    }
-  }
-}
 @media (max-width: 1100px) {
   .branch {
     grid-template-columns: 50% 50%;
@@ -1502,5 +1487,148 @@ dialog.card .profilePage h1 {
   }
   .branch strong {
     font-size: 11px;
+  }
+}
+.logo {
+  height: 26px;
+  flex: none;
+}
+.logo.travel {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  filter: drop-shadow(0 3px 7px #07111f);
+}
+.firm {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+.firm .logo,
+.logo.travel {
+  border: 1px solid #ffffff32;
+  background: #0a1626;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px #0003;
+}
+.firm .logo {
+  height: 39px;
+  width: 39px;
+}
+.firm .logo img {
+  width: 66%;
+}
+.firm .logo .ms {
+  width: 52%;
+  height: 52%;
+}
+.firm strong {
+  font-size: 12px;
+}
+.head:after {
+  content: "";
+  flex: 1;
+  min-width: 8px;
+  height: 1px;
+  background: linear-gradient(90deg, #7d9fb9, #7d9fb933);
+}
+.graph path.spark {
+  display: none;
+}
+.graph .lit path:first-child {
+  stroke: #fff1c4;
+  stroke-width: 2.2;
+}
+@media (max-width: 1100px) {
+  .firm {
+    justify-self: end;
+    min-width: 70px;
+  }
+  .head:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .branch,
+  .graph g {
+    --delay: calc(40ms * var(--step));
+  }
+  .head:after,
+  .stream:before {
+    transform-origin: left center;
+    animation: link-grow 0.35s ease-out backwards;
+  }
+  .head:after {
+    animation-delay: calc(300ms + var(--delay));
+  }
+  .stream:before {
+    animation-delay: calc(570ms + var(--delay));
+  }
+  .graph path:first-child {
+    stroke-dasharray: 1;
+    animation: link-ink 0.48s ease-out calc(790ms + var(--delay)) backwards;
+  }
+  .graph g circle {
+    animation: link-light 0.25s ease-out calc(740ms + var(--delay)) backwards;
+  }
+  .graph path.spark {
+    display: block;
+    stroke: #fff4cb;
+    stroke-width: 2.4;
+    stroke-dasharray: 0.075 1;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3px #ffc571);
+    animation: link-pulse 1.12s ease-in-out calc(1s + var(--delay)) both;
+  }
+  .graph .lit path.spark {
+    animation: link-follow 1.5s ease-in-out infinite;
+  }
+  @keyframes link-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes link-ink {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes link-light {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes link-pulse {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 0;
+    }
+    20%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -1;
+    }
+  }
+  @keyframes link-follow {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 0;
+    }
+    20%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -1;
+    }
   }
 }

@@ -74,5 +74,22 @@
   "copied": "已複製",
   "supportAd": "獨立支持廣告",
   "leaders": "企業領導人",
-  "zeroNet": "淨額為零"
+  "zeroNet": "淨額為零",
+  "viewpoint": "公開觀點",
+  "bills": "主提法案",
+  "publicRecord": "公開發言",
+  "related": "其他政策",
+  "district": "選區",
+  "stateWide": "全州",
+  "atLarge": "全州單一選區",
+  "service": "首次就任國會議員",
+  "aiWork": "AI 政策經歷",
+  "expertise": "法案數量反映政策活動，無法據此認定技術能力。",
+  "fullBio": "個人履歷",
+  "allBills": "全部主提法案",
+  "cosigned": "相關共同提案",
+  "official": "官方網站",
+  "career": "個人背景",
+  "statementNote": "英文摘要 · 來源",
+  "topicScope": "AI、晶片及出口管制 · 標題比對"
 }

@@ -74,5 +74,22 @@
   "copied": "Copied",
   "supportAd": "Independent support ads",
   "leaders": "Leadership",
-  "zeroNet": "Net zero"
+  "zeroNet": "Net zero",
+  "viewpoint": "Public position",
+  "bills": "Sponsored bills",
+  "publicRecord": "Published statement",
+  "related": "Other policy",
+  "district": "District",
+  "stateWide": "Statewide",
+  "atLarge": "At large",
+  "service": "First service in Congress",
+  "aiWork": "AI policy activity",
+  "expertise": "Bill counts measure policy activity. They cannot establish technical proficiency.",
+  "fullBio": "Biography",
+  "allBills": "All sponsored bills",
+  "cosigned": "Related cosponsorships",
+  "official": "Official site",
+  "career": "Background",
+  "statementNote": "English summary · Source",
+  "topicScope": "AI, chips and export controls · title matches"
 }

@@ -74,5 +74,22 @@
   "copied": "Copié",
   "supportAd": "Publicités indépendantes de soutien",
   "leaders": "Direction",
-  "zeroNet": "Solde nul"
+  "zeroNet": "Solde nul",
+  "viewpoint": "Position publique",
+  "bills": "Propositions déposées",
+  "publicRecord": "Déclaration publique",
+  "related": "Autre sujet",
+  "district": "Circonscription",
+  "stateWide": "État entier",
+  "atLarge": "Circonscription unique",
+  "service": "Premier mandat",
+  "aiWork": "Politique de l’IA",
+  "expertise": "Ces chiffres décrivent le travail législatif. Ils ne démontrent pas une expertise technique.",
+  "fullBio": "Biographie",
+  "allBills": "Toutes les propositions",
+  "cosigned": "Coparrainages associés",
+  "official": "Site officiel",
+  "career": "Parcours",
+  "statementNote": "Résumé en anglais · Source",
+  "topicScope": "IA, puces et contrôles des exportations · titres"
 }

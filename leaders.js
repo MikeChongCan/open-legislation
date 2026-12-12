@@ -1,3 +1,4 @@
+import { companyMark } from "./marks.js";
 const firms = {
   Anthropic: [
     [
@@ -27,7 +28,7 @@ export function leadership(
 ) {
   const related = orgs.filter((k) => +p[k + "Individual"] || +p[k + "PAC"]);
   const rows = related
-    .map((org) => {
+    .map((org, index) => {
       const leaders = firms[org]
         .map(
           ([name, url]) =>
@@ -36,7 +37,7 @@ export function leadership(
         .join("");
       const individual = +p[org + "Individual"],
         pac = +p[org + "PAC"];
-      return `<div class="branch"><div class="heads">${leaders}</div><strong>${org}</strong><div class="streams">
+      return `<div class="branch" style="--step:${index}"><div class="heads">${leaders}</div><div class="firm">${companyMark(org)}<strong>${org}</strong></div><div class="streams">
   ${individual ? `<div class="stream employee"><span>${t("individuals")}<small>${t("employer")}</small></span><b>${dollars(individual)}</b></div>` : ""}
   ${pac ? `<div class="stream"><span>${committeeLink(pacIds[org], "PAC")}<small>${pacIds[org]}</small></span><b>${dollars(pac)}</b></div>` : ""}</div></div>`;
     })
@@ -95,6 +96,7 @@ export function drawConnections(dialog) {
   const graph = dialog.querySelector(".graph");
   const svg = graph.querySelector("svg");
   const target = graph.querySelector(".profile");
+  let previous = "";
   function draw() {
     const box = svg.getBoundingClientRect(),
       dest = target.getBoundingClientRect();
@@ -102,7 +104,7 @@ export function drawConnections(dialog) {
     const mobile = matchMedia("(max-width:800px)").matches;
     const tx = mobile ? dest.right - box.left : dest.left - box.left,
       ty = dest.top - box.top + dest.height / 2;
-    svg.innerHTML = Array.from(graph.querySelectorAll(".stream"))
+    const markup = Array.from(graph.querySelectorAll(".stream"))
       .map((el, i) => {
         const rect = el.getBoundingClientRect();
         const x = rect.right - box.left,
@@ -111,10 +113,23 @@ export function drawConnections(dialog) {
         const d = mobile
           ? `M${x},${y} H${mid - 6} Q${mid},${y} ${mid},${y - 6} V${ty + 6} Q${mid},${ty} ${mid - 6},${ty} H${tx}`
           : `M${x},${y} C${mid},${y} ${mid},${ty} ${tx},${ty}`;
-        return `<path d="${d}"/><circle cx="${x}" cy="${y}" r="3"/>`;
+        const step = el.closest(".branch").style.getPropertyValue("--step");
+        return `<g data-step="${step}" style="--step:${step}"><path pathLength="1" d="${d}"/><circle cx="${x}" cy="${y}" r="3"/><path class="spark" pathLength="1" d="${d}"/></g>`;
       })
       .join("");
+    if (markup !== previous) {
+      svg.innerHTML = markup;
+      previous = markup;
+    }
   }
+  graph.querySelectorAll(".branch").forEach((branch, i) => {
+    const highlight = (on) =>
+      svg
+        .querySelectorAll(`g[data-step="${i}"]`)
+        .forEach((g) => g.classList.toggle("lit", on));
+    branch.onpointerenter = branch.onfocusin = () => highlight(true);
+    branch.onpointerleave = branch.onfocusout = () => highlight(false);
+  });
   const observer = new ResizeObserver(draw);
   observer.observe(graph);
   observer.observe(target);

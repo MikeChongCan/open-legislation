@@ -1,3 +1,4 @@
+import { policy } from "../policy.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { leadership } from "../leaders.js";
@@ -6,11 +7,35 @@ import { i18n } from "../lingui.js";
 const read = (name) =>
   JSON.parse(readFileSync(new URL("../" + name + ".json", import.meta.url)));
 const people = read("people");
+const bills = read("bills"),
+  statements = read("statements");
+for (const [file, total] of [
+  ["sponsored", 2694],
+  ["cosponsored", 306],
+]) {
+  const rows = Object.values(bills).flatMap((b) => b[file]);
+  assert.equal(rows.length, total);
+  if (file === "cosponsored") assert(rows.every((r) => r[3]));
+}
 const external = read("network");
 const sources = ["Anthropic", "Microsoft", "Meta", "NVIDIA", "a16z"];
 for (const locale of ["en", "zh-TW", "es", "de", "fr"]) {
   i18n.activate(locale);
   for (const p of people) {
+    const b = bills[p.Bioguide],
+      s = statements[p.Bioguide];
+    assert(s.summary && s.background && s.date);
+    for (const link of [s.url, s.bio, b.site])
+      assert.equal(new URL(link).protocol, "https:");
+    assert.equal(b.district === null, p.CandidateID.startsWith("S"));
+    const record = policy(p, b, s, (key) => i18n._(key), String, "Role");
+    assert(!Object.values(record).join("").includes("undefined"));
+    assert(record.bio.includes(s.background));
+    assert.equal(
+      (record.bills.match(/<li>/g) || []).length,
+      b.sponsored.length + b.cosponsored.length,
+    );
+    assert(record.top.includes(s.url.replaceAll("&", "&amp;")));
     for (const orgs of [sources, ...sources.map((org) => [org])]) {
       const { rows, events } = leadership(p, {
         locale,

@@ -74,5 +74,22 @@
   "copied": "Kopiert",
   "supportAd": "Unabhängige Wahlwerbung",
   "leaders": "Unternehmensleitung",
-  "zeroNet": "Saldo null"
+  "zeroNet": "Saldo null",
+  "viewpoint": "Position",
+  "bills": "Gesetzentwürfe",
+  "publicRecord": "Öffentliche Aussage",
+  "related": "Andere Politikfelder",
+  "district": "Wahlkreis",
+  "stateWide": "Gesamter Bundesstaat",
+  "atLarge": "Einzelwahlkreis",
+  "service": "Erstes Mandat",
+  "aiWork": "KI-Politik",
+  "expertise": "Die Anzahl der Entwürfe misst die politische Aktivität. Sie belegt keine technische Kompetenz.",
+  "fullBio": "Biografie",
+  "allBills": "Alle eigenen Entwürfe",
+  "cosigned": "Weitere Mitzeichnungen",
+  "official": "Offizielle Website",
+  "career": "Werdegang",
+  "statementNote": "Englische Zusammenfassung · Quelle",
+  "topicScope": "KI, Chips und Exportkontrollen · Titelsuche"
 }

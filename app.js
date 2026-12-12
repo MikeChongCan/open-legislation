@@ -1,6 +1,8 @@
+import { policy } from "./policy.js";
+import { companyMark, connectMarks } from "./marks.js";
 import { profileRoutes } from "./routes.js";
-import { leadership, drawConnections } from "./leaders.js";
-import { i18n } from "./lingui.js";
+import { leadership, drawConnections } from "./leaders.js?v=1212b";
+import { i18n } from "./lingui.js?v=1212b";
 const t = (id, values) => i18n._(id, values);
 const label = (k) => (k === companies[0] ? t("all") : k);
 const date = (value) =>
@@ -10,8 +12,8 @@ const date = (value) =>
   }).format(new Date(value));
 import { mapCamera, switchMotion } from "./motion.js";
 const $ = (id) => document.getElementById(id);
-const [people, external] = await Promise.all(
-  ["people.json", "network.json"].map((url) =>
+const [people, external, bills, statements] = await Promise.all(
+  ["people.json", "network.json", "bills.json", "statements.json"].map((url) =>
     fetch(url).then((r) => r.json()),
   ),
 );
@@ -48,7 +50,10 @@ const party = (p) => p.Party[0] + " · " + p.State;
 const dialog = document.createElement("dialog");
 document.body.append(dialog);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const flyMarks = connectMarks(dialog, $("sources"), reduced);
 function modal(content) {
+  const incoming = !dialog.open && !firstLoad;
+
   const profile = content.includes('class="profile"');
 
   dialog.classList.toggle("card", profile);
@@ -56,10 +61,12 @@ function modal(content) {
   dialog.innerHTML =
     '<button id="close" aria-label="' + t("close") + '">×</button>' + content;
   if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
   if (profile) {
     $("close").focus({ preventScroll: true });
     $("close").textContent = "← " + t("backMap");
     drawConnections(dialog);
+    flyMarks(incoming);
     $("copyProfile").onclick = async () => {
       try {
         await navigator.clipboard.writeText(location.href);
@@ -69,7 +76,6 @@ function modal(content) {
       }
     };
   }
-  dialog.scrollTop = 0;
   $("close").onclick = () => dialog.close();
 }
 dialog.onclick = (e) => {
@@ -115,8 +121,17 @@ function showProfile(p) {
     external,
     locale: i18n.locale,
   });
+  const record = policy(
+    p,
+    bills[p.Bioguide],
+    statements[p.Bioguide],
+    t,
+    date,
+    role,
+  );
   modal(`<div class="profilePage">
   <div class="profileBar"><small>Open Legislation / ${label(source)}</small><button id="copyProfile">${t("profileUrl")} ↗</button></div>
+  ${record.top}<div class="profileColumns"><div class="finance">
   <h1>${t("people")}</h1><p>${t("context")}</p>
   <div class="graph"><svg aria-hidden="true"></svg>
     <div class="branchesList">${graph.rows}</div>
@@ -130,7 +145,16 @@ function showProfile(p) {
   <div class="row labels"><span>${t("source")}</span><span>${t("individuals")}</span><span>PAC</span></div>
   ${rows}</div><div><p>${t("channels")} ${t("note")}</p>
   <details><summary>${t("filings")} (${entries.length})</summary>${records}</details>
-  <p><a href="report.html" target="_blank">${t("read")} ↗</a> · <a href="assets/leaders/CREDITS.md" target="_blank">${t("photos")} ↗</a></p></div></div></div>`);
+  <p><a href="report.html" target="_blank">${t("read")} ↗</a> · <a href="assets/leaders/CREDITS.md" target="_blank">${t("photos")} ↗</a></p></div></div>${record.bills}</div>${record.bio}</div></div>`);
+  $("billJump").onclick = () => {
+    const list = $("billList").querySelector("details");
+    list.open = true;
+    list.querySelector("summary").focus({ preventScroll: true });
+    $("billList").scrollIntoView({
+      block: "start",
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+  };
 }
 function directory() {
   modal(
@@ -182,14 +206,6 @@ $("map").innerHTML =
   '<div id="viewport" tabindex="0" aria-label="Map. Use plus and minus to zoom, arrow keys to pan and zero to reset."><div id="network"><svg id="edges" viewBox="0 0 1000 800" preserveAspectRatio="none"></svg><div id="building" title="Drag to rotate · Double-click to reset" tabindex="0" role="img" aria-label="Capitol. Use arrow keys to rotate."></div><div id="nodes"></div></div></div><div class="bottom"><div class="legend"><i></i>Republican<i></i>Democrat</div><div id="camera" role="group" aria-label="Map zoom"><button aria-label="Zoom out" title="Zoom out (−)">−</button><button aria-label="Reset zoom" title="Reset zoom (0)">100%</button><button aria-label="Zoom in" title="Zoom in (+)">+</button></div><a href="#roster" id="jump"></a></div>';
 mapCamera($("viewport"), $("network"), $("camera"), reduced);
 import("./scene.js").catch(console.warn);
-const marks = [
-  '<span class="all">✧</span>',
-  '<img src="assets/icons/anthropic.svg">',
-  "<strong>a16z</strong>",
-  '<span class="ms"></span>',
-  '<img src="assets/icons/meta.svg">',
-  '<img src="assets/icons/nvidia.svg">',
-];
 const narrow = matchMedia("(max-width:760px)");
 const compact = matchMedia("(max-width:1160px)");
 function positions() {
@@ -262,9 +278,8 @@ function render() {
       (k, i) =>
         '<button aria-pressed="' +
         (source === k) +
-        '"><span class="logo" aria-hidden="true">' +
-        marks[i] +
-        "</span>" +
+        '">' +
+        companyMark(k) +
         label(k) +
         '<span class="amt">' +
         dollars(people.reduce((n, p) => n + amount(p, k), 0)) +
@@ -434,6 +449,7 @@ if (companies.includes(selectedSource)) source = selectedSource;
 activate(initial || "en");
 
 narrow.onchange = compact.onchange = render;
+let firstLoad = true;
 const detail = profileRoutes({
   people,
   dialog,
@@ -445,3 +461,5 @@ const detail = profileRoutes({
     render();
   },
 });
+
+firstLoad = false;
