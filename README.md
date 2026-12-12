@@ -2,7 +2,7 @@
 
 **United States · December 12, 2026 · All amounts in US dollars**
 
-[Explore the interactive campaign map](https://mikechongcan.github.io/open-legislation/) · [Read the full report](https://mikechongcan.github.io/open-legislation/report.html)
+[Explore the interactive campaign map](https://open-legislation.realmikechong.com/) · [Read the full report](https://open-legislation.realmikechong.com/report.html)
 
 Rep. **John Moolenaar** connects the two inquiries. He helped lead the House investigation of NVIDIA and cosponsored a bill to require registration for some AI model downloads. Two donors who listed Anthropic as their employer each gave $7,000 to both Moolenaar and Sen. Mike Rounds on matching dates.
 
@@ -269,7 +269,7 @@ The [Rail Island Capitol](https://factory.railisland.com/model/proc-building-us-
 
 ### Languages and funding links
 
-English is the default HTML language. Select English, Traditional Chinese, Spanish, German or French in the header. The selection stays in the URL and browser storage. Use [Traditional Chinese](https://mikechongcan.github.io/open-legislation/?lang=zh-TW), [Spanish](https://mikechongcan.github.io/open-legislation/?lang=es), [German](https://mikechongcan.github.io/open-legislation/?lang=de) or [French](https://mikechongcan.github.io/open-legislation/?lang=fr) for a direct link. The research report and source files remain in English.
+English is the default HTML language. Select English, Traditional Chinese, Spanish, German or French in the header. The selection stays in the URL and browser storage. Use [Traditional Chinese](https://open-legislation.realmikechong.com/?lang=zh-TW), [Spanish](https://open-legislation.realmikechong.com/?lang=es), [German](https://open-legislation.realmikechong.com/?lang=de) or [French](https://open-legislation.realmikechong.com/?lang=fr) for a direct link. The research report and source files remain in English.
 
 Run `npm ci && npm run build` after editing the ICU messages under `locales/`. This checks keys and placeholders and bundles the Lingui runtime and catalogs into `lingui.js` for static hosting.
 
@@ -279,7 +279,7 @@ The independent advertising panel shows selected 2025–26 transfers and support
 
 ### Full-screen profiles
 
-Open a portrait to see the organization's leadership, matching campaign receipts, and separate public events. The profile URL preserves the language and selected funding source. [Josh Gottheimer](https://mikechongcan.github.io/open-legislation/?lang=en#/legislators/josh-gottheimer) and [Mike Rounds](https://mikechongcan.github.io/open-legislation/?lang=en#/legislators/mike-rounds) illustrate the format. Fragment routes allow direct links on GitHub Pages without server redirects. Back and Forward navigate between the map and profiles.
+Open a portrait to see the organization's leadership, matching campaign receipts, and separate public events. The profile URL preserves the language and selected funding source. [Josh Gottheimer](https://open-legislation.realmikechong.com/?lang=en#/legislators/josh-gottheimer) and [Mike Rounds](https://open-legislation.realmikechong.com/?lang=en#/legislators/mike-rounds) illustrate the format. Fragment routes allow direct links on GitHub Pages without server redirects. Back and Forward navigate between the map and profiles.
 
 A portrait identifies the leader of a named organization. A dashed link shows an individual donor’s reported employer. A PAC link identifies a committee. Neither establishes a personal donation by a company officer. Public hearing participation, joint fundraising, and independent ads are displayed separately from selected receipts. All leaders and co-founders link to their official biographies. See [photo credits and licenses](assets/leaders/CREDITS.md).
 
