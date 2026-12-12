@@ -848,3 +848,94 @@ main {
     transform: none;
   }
 }
+#viewport {
+  position: absolute;
+  inset: 0 0 61px;
+  overflow: clip;
+}
+#viewport:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+#viewport.zoomed {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#viewport.zoomed:active {
+  cursor: grabbing;
+}
+#viewport #network {
+  inset: 1% 3% 0 0;
+}
+#camera {
+  display: flex;
+  align-items: center;
+  background: #0b1829e6;
+  border: 1px solid #ffffff36;
+  border-radius: 22px;
+}
+#camera button {
+  width: 36px;
+  height: 36px;
+  border-radius: 20px;
+  font: 19px Inter;
+  color: #fff;
+}
+#camera button:nth-child(2) {
+  font: 12px Mono;
+  width: 54px;
+  color: var(--gold);
+}
+#camera button:hover:enabled {
+  background: #ffffff14;
+}
+.bottom {
+  bottom: 12px;
+}
+#sources button {
+  transition:
+    background-color 0.24s,
+    border-color 0.24s,
+    color 0.24s;
+}
+@media (max-width: 900px) {
+  .bottom {
+    left: 2%;
+    right: 2%;
+  }
+  .legend,
+  #jump {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #viewport {
+    bottom: 82px;
+  }
+  #viewport #network {
+    inset: 0;
+  }
+  #map {
+    height: clamp(540px, 70svh, 720px);
+  }
+  .bottom {
+    left: 5%;
+    right: 5%;
+  }
+  #camera {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sources button {
+    transition: none;
+  }
+}
+
+#viewport.zoomed #building {
+  pointer-events: none;
+}

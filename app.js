@@ -1,3 +1,4 @@
+import { mapCamera, switchMotion } from "./motion.js";
 const $ = (id) => document.getElementById(id);
 const people = await fetch("people.json").then((r) => r.json());
 const companies = [
@@ -187,10 +188,11 @@ document.onkeydown = (e) => {
 };
 $("method").onclick = () =>
   modal(
-    '<small>DECEMBER 12, 2026</small><h2>How to read this map</h2><p>Each portrait connects a campaign to the selected sources. Gold lines represent matched records. Placement is illustrative. Red and blue indicate party.</p><p>Amounts in USD combine individual donations grouped by self-reported employer and tracked PAC payments. No line implies a vote was purchased.</p><p>The sample covers 77 principal committees from January 1, 2025. Each profile shows its cutoff. Totals use the December 6 bulk snapshot. Later supplements, joint fundraising and independent ads are separate in the full report.</p><p><a href="report.html" target="_blank">Research and sources ↗</a> · <a href="data/open-receipts.csv">Download ledger</a></p><p>Capitol model by <a href="https://factory.railisland.com/model/proc-building-us-capitol/" target="_blank">Rail Island</a> (CC0). Public portraits from <a href="https://github.com/unitedstates/images" target="_blank">United States Project</a>. Street geometry from DC GIS. Logos via Simple Icons.</p>',
+    '<small>DECEMBER 12, 2026</small><h2>How to read this map</h2><p>Use + and − to zoom the network or hold Alt and scroll. Drag to pan when zoomed in. Select the percentage to reset zoom. At 100%, drag the Capitol to rotate it.</p><p>Each portrait connects a campaign to the selected sources. Gold lines represent matched records. Placement is illustrative. Red and blue indicate party.</p><p>Amounts in USD combine individual donations grouped by self-reported employer and tracked PAC payments. No line implies a vote was purchased.</p><p>The sample covers 77 principal committees from January 1, 2025. Each profile shows its cutoff. Totals use the December 6 bulk snapshot. Later supplements, joint fundraising and independent ads are separate in the full report.</p><p><a href="report.html" target="_blank">Research and sources ↗</a> · <a href="data/open-receipts.csv">Download ledger</a></p><p>Capitol model by <a href="https://factory.railisland.com/model/proc-building-us-capitol/" target="_blank">Rail Island</a> (CC0). Public portraits from <a href="https://github.com/unitedstates/images" target="_blank">United States Project</a>. Street geometry from DC GIS. Logos via Simple Icons.</p>',
   );
 $("map").innerHTML =
-  '<div id="network"><svg id="edges" viewBox="0 0 1000 800" preserveAspectRatio="none"></svg><div id="building" title="Drag to rotate · Double-click to reset" tabindex="0" role="img" aria-label="Capitol. Use arrow keys to rotate."></div><div id="nodes"></div></div><div class="bottom"><div class="legend"><i></i>Republican<i></i>Democrat</div><a href="#roster" id="jump"></a></div>';
+  '<div id="viewport" tabindex="0" aria-label="Map. Use plus and minus to zoom, arrow keys to pan and zero to reset."><div id="network"><svg id="edges" viewBox="0 0 1000 800" preserveAspectRatio="none"></svg><div id="building" title="Drag to rotate · Double-click to reset" tabindex="0" role="img" aria-label="Capitol. Use arrow keys to rotate."></div><div id="nodes"></div></div></div><div class="bottom"><div class="legend"><i></i>Republican<i></i>Democrat</div><div id="camera" role="group" aria-label="Map zoom"><button aria-label="Zoom out" title="Zoom out (−)">−</button><button aria-label="Reset zoom" title="Reset zoom (0)">100%</button><button aria-label="Zoom in" title="Zoom in (+)">+</button></div><a href="#roster" id="jump"></a></div>';
+mapCamera($("viewport"), $("network"), $("camera"), reduced);
 import("./scene.js").catch(console.warn);
 const marks = [
   '<span class="all">✧</span>',
@@ -243,7 +245,7 @@ function positions() {
 }
 function portrait(p, pos) {
   const place = pos ? `style="left:${pos[0]}%;top:${pos[1]}%"` : "";
-  return `<button class="node ${p.Party}" ${place}><span class="halo">${photo(p)}</span><span class="name">${p.Member}</span>${pos ? "" : "<small>" + party(p) + "</small>"}<span class="money">${amount(p) ? dollars(amount(p)) : "No match"}</span></button>`;
+  return `<button data-id="${p.CandidateID}" class="node ${p.Party}" ${place}><span class="halo">${photo(p)}</span><span class="name">${p.Member}</span>${pos ? "" : "<small>" + party(p) + "</small>"}<span class="money">${amount(p) ? dollars(amount(p)) : "No match"}</span></button>`;
 }
 function render() {
   const pool = people.slice().sort((a, b) => amount(b) - amount(a));
@@ -272,8 +274,11 @@ function render() {
   Array.from($("sources").children).forEach(
     (b, i) =>
       (b.onclick = () => {
+        if (source === companies[i]) return;
+        const play = reduced.matches ? null : switchMotion($("network"));
         source = companies[i];
         render();
+        play?.();
         const selected = $("sources").children[i];
         selected.focus({ preventScroll: true });
         if (narrow.matches)
