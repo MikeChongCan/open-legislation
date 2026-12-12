@@ -178,10 +178,21 @@ The [September 16 House Energy and Commerce roll call](https://docs.house.gov/me
 |Meta PAC|$19,000|$21,000|
 |NVIDIA PAC|$0|$0|
 |Anthropic PAC|$11,500|$0|
+|Google individuals|$67,880|$21,834|
+|Google LLC NetPAC|$80,000|$75,500|
+|OpenAI individuals|$0|$8,000|
 
 Ten of 26 yes voters and three of 21 no voters had positive a16z individual totals. Brett Guthrie received $21,000. Jay Obernolte and Jake Auchincloss each received $14,000 and voted differently. **Every recorded yes was Republican and every recorded no was Democratic.** This vote cannot separate party affiliation from a vote-specific relationship with donors. A no vote on this bill alone says little about support for open source in general.
 
 The same employer filter found no matches for Hugging Face, GitHub, Mozilla, Mistral AI, Ollama or the Linux Foundation across the 77 principal committees. This filter misses alternate spellings, unitemized donations, gifts through other accounts and lobbying. The zero for NVIDIA PAC is limited to the selected period and recipients.
+
+### Google and OpenAI across the 77 campaigns
+
+The [438 additional receipt rows](data/open-receipts.csv) use the same December 6, 2026 FEC snapshot and [campaign-specific cutoffs](data/open-models.csv). From January 1, 2025 to each exclusive cutoff, individuals listing Google accounted for a net **$231,667** across 34 principal committees. There were 33 positive totals. Tim Scott’s [committee](https://www.fec.gov/data/committee/C00540302/) had a negative $2,000 balance in that channel. The calculation retains signed adjustments and does not classify each negative entry as a refund. [Google LLC NetPAC](https://www.fec.gov/data/committee/C00428623/?cycle=2026) gave **$231,500** across 46. The groups overlap. Individuals listing OpenAI gave **$29,250** across 11. The [committee master](https://www.fec.gov/files/bulk-downloads/2026/cm26.zip) search found no connected PAC under OpenAI or Open AI. The site leaves its PAC channel untracked. [OpenAI stated on June 1](https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/) that it had no employee-funded PAC. [Google describes NetPAC separately](https://www.google.com/publicpolicy/transparency/) from its corporate activity.
+
+For TRACE sponsor Josh Gottheimer the three totals were $3,300, $4,500 and $500 respectively. Original cosponsor John Moolenaar had no match in those channels. The highest OpenAI employer match went to Pete Ricketts ($9,250). Mike Rounds had the largest Google employer match ($49,400).
+
+The employer filter accepts Google and OpenAI with common corporate suffixes after removing periods, commas and spaces. It includes “Open AI” and excludes separately reported Alphabet, Google Cloud, Google DeepMind and Google Ventures. These records cannot establish direction by the companies or personal donations by their CEOs. The [two Brockman gifts](data/open-network.csv) to Leading the Future belong to a separate super PAC account. The visualization shows those individual gifts separately from OpenAI employer matches.
 
 ### The same names recur across issues
 
@@ -261,7 +272,7 @@ The [statutory model](Capture/Trace.lean) checks origin, thresholds and platform
 
 ### Interactive map
 
-The map shows all 77 campaigns on one page. It uses the five organizations with matches in the bulk ledger. Profiles separate individuals by reported employer from tracked PACs. The report covers supplemental records separately. The first six featured members introduce the two inquiries. Other matches are ordered by amount. Selecting one organization orders the whole sample by amount.
+The map shows all 77 campaigns on one page. It uses the seven organizations with matches in the bulk ledger. Profiles separate individuals by reported employer from tracked PACs. The report covers supplemental records separately. The first six featured members introduce the two inquiries. Other matches are ordered by amount. Selecting one organization orders the whole sample by amount.
 
 Run `python3 scripts/preview.py` to reconcile the receipts and rebuild `people.json`. Serve the repository locally with `python3 -m http.server 8000 --bind 127.0.0.1`. The static site includes a bundled renderer. To rebuild it, install `three@0.187.0` and `esbuild@0.28.2` locally and run `npx esbuild scripts/scene.mjs --bundle --format=esm --minify --outfile=scene.js`.
 
@@ -290,3 +301,10 @@ The December 12, 2026 snapshot covers the 119th Congress. The [GovInfo Bill Stat
 Topic counts use the title variants and the regular expression in [scripts/bills.py](scripts/bills.py). The list includes 306 related cosponsorships after excluding withdrawals. Dates show introduction for sponsors and the date joined for cosponsors. Title searches can miss provisions or include unrelated uses of a term. These counts cannot measure AI expertise, voting intent or whether a bill became law. Service dates and districts use [Congress Legislators](https://unitedstates.github.io/congress-legislators/legislators-current.json). Senators represent a whole state.
 
 For a rebuild, save the two Bill Status archives as `hr.zip` and `s.zip` and the current legislators JSON as `members.json` in a directory outside the publication. Run `python3 scripts/bills.py /path/to/directory`, then `npm run build && node scripts/check-profiles.mjs`. Live archives change. The published [bill list](bills.json) preserves the selected rows. The archive SHA-256 values were `ea31b70b47cdce6c33a1f3184b2a670f43bd9bd605b24d800d1f71a1b3be6cae` (House) and `ae509374d7e211fe48cfef06cc1a9794f70914f90473d6137c7667ace76cd0fa` (Senate).
+
+
+### District relief and monthly receipts
+
+The map highlights the 119th Congress seat. Gold covers an entire state for senators and at-large representatives. The outline uses the Census Bureau’s [2024 cartographic boundaries](https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html). Save the [states](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_5m.zip) and [districts](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_5m.zip) archives as `state.zip` and `cd119.zip`. Run `python3 scripts/geography.py /path/to/directory` and `npm run relief`. Lines are simplified for display. The height emphasizes the seat and has no quantitative meaning. The flat outline remains available without WebGL.
+
+Each bar shows the net amount in USD for a month within the selected committee, source and date range. Heights are relative to the largest absolute monthly total in that view. Striped bars indicate negative totals. A partial month ends at the committee cutoff or latest available filing.

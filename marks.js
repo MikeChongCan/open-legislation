@@ -1,5 +1,7 @@
 // One mark per company, shared by the source list and the profile diagram.
 const symbols = {
+  Google: '<img alt="" src="assets/icons/google.svg">',
+  OpenAI: '<img alt="" src="assets/icons/openai.svg">',
   Anthropic: '<img alt="" src="assets/icons/anthropic.svg">',
   Microsoft: '<span class="ms"></span>',
   Meta: '<img alt="" src="assets/icons/meta.svg">',
@@ -88,7 +90,7 @@ export function connectMarks(dialog, sources, reduced) {
       reduced.matches
     )
       return;
-    const from = positions(dialog.querySelector(".graph"));
+    const from = positions(dialog);
     pending = requestAnimationFrame(() => {
       if (!dialog.open) move(from, positions(sources), document.body, true);
     });
@@ -99,11 +101,6 @@ export function connectMarks(dialog, sources, reduced) {
   return (incoming) => {
     clear();
     if (incoming && !reduced.matches)
-      move(
-        positions(sources),
-        positions(dialog.querySelector(".graph")),
-        dialog,
-        false,
-      );
+      move(positions(sources), positions(dialog), dialog, false);
   };
 }

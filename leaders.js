@@ -1,5 +1,12 @@
-import { companyMark } from "./marks.js";
+import { companyMark } from "./marks.js?v=1212d";
 const firms = {
+  Google: [["Sundar Pichai", "https://blog.google/authors/sundar-pichai/"]],
+  OpenAI: [
+    [
+      "Sam Altman",
+      "https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/",
+    ],
+  ],
   Anthropic: [
     [
       "Dario Amodei",

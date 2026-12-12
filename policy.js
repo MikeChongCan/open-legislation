@@ -93,15 +93,24 @@ export function policy(p, b, s, t, date, role) {
           "Jensen Huang · " + date("2026-12-03"),
         )
       : ref(s.url, role);
+  const tag =
+    b.district === null
+      ? p.State
+      : p.State +
+        "–" +
+        (b.district ? String(b.district).padStart(2, "0") : "AL");
+  const mast = `<div class="mast"><div><small>${chamber} / ${p.Party === "REP" ? t("rep") : t("dem")} · ${tag}</small><h1>${p.Member}</h1></div><strong>${role}</strong></div>`;
   const top = `<section class="policyTop">
  <article><small>${s.other ? t("related") : t("viewpoint")}</small><p lang="en">${safe(summary)}</p></article>
  <article><small>${t("bills")} · ${b.sponsored.length}</small><ul>${billEntry(bill, date)}</ul><button id="billJump">${t("allBills")} ↓</button></article>
  <article><small>${t("publicRecord")}</small><h3>${s.date.length === 10 ? date(s.date) : s.date}</h3>
  ${ref(s.url, official)}<small>${t("statementNote")}</small></article></section>`;
   const bio = `<section class="bio">
- <img class="bioPhoto" alt="" src="assets/portraits/${p.Bioguide}.jpg">
- <h2>${p.Member}</h2><small>${chamber} · ${p.Party === "REP" ? t("rep") : t("dem")}</small>
- <h3>${t("district")}</h3><p>${states[p.State]} · ${seat}</p>
+
+
+ <div class="district"><div class="geo" aria-hidden="true"></div>
+ <div class="seat"><small>119 / ${t("district")}</small><b>${tag}</b><strong>${states[p.State]}</strong><span>${seat}</span></div>
+ <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" target="_blank" rel="noopener">US Census ↗</a></div>
  <h3>${t("career")}</h3><p lang="en">${safe(s.background)}</p>
  <p>${t("service")} · ${date(start)}</p>
  <h3>${t("aiWork")}</h3><p>${activity}</p><p>${t("topicScope")}</p>
@@ -111,7 +120,7 @@ export function policy(p, b, s, t, date, role) {
   const list = (key, rows) =>
     `<details><summary>${t(key)} (${rows.length})</summary><ul>${rows.map((row) => billEntry(row, date)).join("")}</ul></details>`;
   return {
-    top,
+    top: mast + top,
     bio,
     bills: `<section id="billList"><small>119 · 2025–26 · Congress.gov</small>${list("allBills", b.sponsored)}${list("cosigned", b.cosponsored)}</section>`,
   };

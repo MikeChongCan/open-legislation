@@ -32,8 +32,8 @@ for line in (data/'members.txt').read_text().splitlines():
     sample[candidate] = ('TRACE' if trace else 'Comparison', name, '2026-12-09')
 accounts = {r[9]:(r[0],r[2],*sample[r[0]]) for r in records('cn26','cn') if r[0] in sample}
 assert len(accounts)==len(sample)==77
-pacs = {'C00946111':'Anthropic','C00227546':'Microsoft','C00960070':'NVIDIA','C00502906':'Meta'}
-employers = {o:o for o in ['Anthropic','Microsoft','NVIDIA','Meta','GitHub','Mozilla','HuggingFace','MistralAI','Ollama','a16z','LinuxFoundation']}
+pacs = {'C00946111':'Anthropic','C00227546':'Microsoft','C00960070':'NVIDIA','C00502906':'Meta','C00428623':'Google'}
+employers = {o:o for o in ['Anthropic','Microsoft','NVIDIA','Meta','GitHub','Mozilla','HuggingFace','MistralAI','Ollama','a16z','LinuxFoundation','Google','OpenAI']}
 employers.update({'MetaPlatforms':'Meta','AndreessenHorowitz':'a16z','AndreessenHorowitz(a16z)':'a16z','TheLinuxFoundation':'LinuxFoundation'})
 aliases = {k.upper()+suffix:v for k,v in employers.items() for suffix in ('','INC','LLC','PBC','CORP','CORPORATION')}
 receipts, network = [], []

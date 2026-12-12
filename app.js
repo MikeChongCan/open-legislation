@@ -1,8 +1,9 @@
-import { policy } from "./policy.js";
-import { companyMark, connectMarks } from "./marks.js";
-import { profileRoutes } from "./routes.js?v=1212c";
-import { leadership, drawConnections } from "./leaders.js?v=1212b";
-import { i18n } from "./lingui.js?v=1212b";
+import { district, activityChart } from "./district.js";
+import { policy } from "./policy.js?v=1212d";
+import { companyMark, connectMarks } from "./marks.js?v=1212d";
+import { profileRoutes } from "./routes.js?v=1212d";
+import { leadership, drawConnections } from "./leaders.js?v=1212d";
+import { i18n } from "./lingui.js?v=1212d";
 const t = (id, values) => i18n._(id, values);
 const label = (k) => (k === companies[0] ? t("all") : k);
 const date = (value) =>
@@ -14,7 +15,7 @@ import { mapCamera, switchMotion } from "./motion.js";
 const $ = (id) => document.getElementById(id);
 const [people, external, bills, statements] = await Promise.all(
   ["people.json", "network.json", "bills.json", "statements.json"].map((url) =>
-    fetch(url).then((r) => r.json()),
+    fetch(url + "?v=1212d").then((r) => r.json()),
   ),
 );
 const companies = [
@@ -24,6 +25,8 @@ const companies = [
   "Microsoft",
   "Meta",
   "NVIDIA",
+  "OpenAI",
+  "Google",
 ];
 const dollars = (n) =>
   n.toLocaleString(i18n.locale, {
@@ -131,8 +134,12 @@ function showProfile(p) {
   );
   modal(`<div class="profilePage">
   <div class="profileBar"><small>Open Legislation / ${label(source)}</small><button id="copyProfile">${t("profileUrl")} ↗</button></div>
+  <button id="moneyJump" aria-label="${t("funding")} · ${dollars(amount(p))}">${visibleSources()
+    .filter((k) => amount(p, k) !== 0)
+    .map(companyMark)
+    .join("")}<b>${dollars(amount(p))} ↓</b></button>
   ${record.top}<div class="profileColumns"><div class="finance">
-  <h1>${t("people")}</h1><p>${t("context")}</p>
+  <h2 class="financeTitle">${t("people")}</h2><p>${t("context")}</p>
   <div class="graph"><svg aria-hidden="true"></svg>
     <div class="branchesList">${graph.rows}</div>
     <div class="profile">${photo(p)}<small>${t(p.CandidateID[0] === "S" ? "senate" : "house")} · ${party(p)}</small>
@@ -140,12 +147,22 @@ function showProfile(p) {
     <small>${label(source)} · ${t("bulk")}</small>
     <p>${committeeLink(p.CommitteeID, p.CommitteeID)}<br>${t("period", { start: date("2025-01-01"), end: date(p.Before) })}</p></div>
   </div>
+  ${activityChart(entries, p.Before, dollars, i18n.locale, t)}
   <div class="eventList">${graph.events}</div>
   <div class="receipts"><div><h2>${t("committee")}</h2>
   <div class="row labels"><span>${t("source")}</span><span>${t("individuals")}</span><span>PAC</span></div>
   ${rows}</div><div><p>${t("channels")} ${t("note")}</p>
   <details><summary>${t("filings")} (${entries.length})</summary>${records}</details>
   <p><a href="report.html" target="_blank">${t("read")} ↗</a> · <a href="assets/leaders/CREDITS.md" target="_blank">${t("photos")} ↗</a></p></div></div>${record.bills}</div>${record.bio}</div></div>`);
+  district(dialog, p, bills[p.Bioguide].district).catch(console.warn);
+  $("moneyJump").onclick = () => {
+    dialog
+      .querySelector(".finance")
+      .scrollIntoView({
+        block: "start",
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+  };
   $("billJump").onclick = () => {
     const list = $("billList").querySelector("details");
     list.open = true;
@@ -205,7 +222,7 @@ $("method").onclick = () =>
 $("map").innerHTML =
   '<div id="viewport" tabindex="0" aria-label="Map. Use plus and minus to zoom, arrow keys to pan and zero to reset."><div id="network"><svg id="edges" viewBox="0 0 1000 800" preserveAspectRatio="none"></svg><div id="building" title="Drag to rotate · Double-click to reset" tabindex="0" role="img" aria-label="Capitol. Use arrow keys to rotate."></div><div id="nodes"></div></div></div><div class="bottom"><div class="legend"><i></i>Republican<i></i>Democrat</div><div id="camera" role="group" aria-label="Map zoom"><button aria-label="Zoom out" title="Zoom out (−)">−</button><button aria-label="Reset zoom" title="Reset zoom (0)">100%</button><button aria-label="Zoom in" title="Zoom in (+)">+</button></div><a href="#roster" id="jump"></a></div>';
 mapCamera($("viewport"), $("network"), $("camera"), reduced);
-import("./scene.js").catch(console.warn);
+import("./scene.js?v=1212d").catch(console.warn);
 const narrow = matchMedia("(max-width:760px)");
 const compact = matchMedia("(max-width:1160px)");
 function positions() {
@@ -311,7 +328,7 @@ function render() {
       const x = pos[i][0] * 10,
         y = pos[i][1] * 8;
       const types = ["Individual", "PAC"].filter((type) =>
-        visibleSources().some((k) => +p[k + type] > 0),
+        visibleSources().some((k) => Number(p[k + type] || 0) !== 0),
       );
       const paths = types
         .map((type, j) => {
@@ -329,7 +346,7 @@ function render() {
     label(source) +
     " · " +
     t("matches", {
-      matched: pool.filter((p) => amount(p) > 0).length,
+      matched: pool.filter((p) => amount(p) !== 0).length,
       total: people.length,
     });
   $("grid").innerHTML = rest.map((p) => portrait(p)).join("");
@@ -349,7 +366,7 @@ function render() {
           active &&
             j > 0 &&
             visibleSources().includes(k) &&
-            amount(sorted[i], k) > 0,
+            amount(sorted[i], k) !== 0,
         );
       });
     };
@@ -361,6 +378,8 @@ function render() {
 const pacIds = {
   Microsoft: "C00227546",
   Meta: "C00502906",
+  NVIDIA: "C00960070",
+  Google: "C00428623",
   Anthropic: "C00946111",
 };
 const committeeLink = (id, name) =>
@@ -369,9 +388,11 @@ const visibleSources = () =>
   source === companies[0] ? companies.slice(1) : [source];
 function ads() {
   const panel = $("outside");
-  panel.hidden = source !== companies[0] && source !== "a16z";
+  panel.hidden =
+    source !== companies[0] && source !== "a16z" && source !== "OpenAI";
   panel.innerHTML = `<small>2025–26 · USD · FEC</small><h2>${t("ads")}</h2><p>${t("warning")}</p>
- <div class="chain">A16Z Capital Management LLC <i></i> ${dollars(external.funding)} → ${committeeLink("C00916114", "Leading the Future")}</div>
+ ${source === "OpenAI" ? "" : `<div class="chain">A16Z Capital Management LLC <i></i> ${dollars(external.funding)} → ${committeeLink("C00916114", "Leading the Future")}</div>`}
+ ${source === "a16z" ? "" : `<div class="chain">Greg &amp; Anna Brockman · 2025-09-12 <i></i> ${dollars(external.brockmans)} → ${committeeLink("C00916114", "Leading the Future")}</div>`}
  <div class="branches">${external.paths
    .map(
      (

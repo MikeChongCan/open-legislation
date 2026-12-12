@@ -7,6 +7,7 @@ import { i18n } from "../lingui.js";
 const read = (name) =>
   JSON.parse(readFileSync(new URL("../" + name + ".json", import.meta.url)));
 const people = read("people");
+const atlas = read("atlas");
 const bills = read("bills"),
   statements = read("statements");
 for (const [file, total] of [
@@ -18,12 +19,21 @@ for (const [file, total] of [
   if (file === "cosponsored") assert(rows.every((r) => r[3]));
 }
 const external = read("network");
-const sources = ["Anthropic", "Microsoft", "Meta", "NVIDIA", "a16z"];
+const sources = [
+  "Anthropic",
+  "Microsoft",
+  "Meta",
+  "NVIDIA",
+  "a16z",
+  "OpenAI",
+  "Google",
+];
 for (const locale of ["en", "zh-TW", "es", "de", "fr"]) {
   i18n.activate(locale);
   for (const p of people) {
     const b = bills[p.Bioguide],
       s = statements[p.Bioguide];
+    assert(atlas[p.State + (b.district || "")]?.length);
     assert(s.summary && s.background && s.date);
     for (const link of [s.url, s.bio, b.site])
       assert.equal(new URL(link).protocol, "https:");
@@ -74,5 +84,5 @@ for (const locale of ["en", "zh-TW", "es", "de", "fr"]) {
   }
 }
 console.log(
-  "Profile branches match receipts for all 77 members, six filters and five languages.",
+  "Profile branches match receipts for all 77 members, eight filters and five languages.",
 );

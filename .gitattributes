@@ -10,3 +10,5 @@
 /scene.js linguist-generated=true -whitespace
 
 /lingui.js linguist-generated=true
+
+/legislators/** linguist-generated=true

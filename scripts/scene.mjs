@@ -106,3 +106,4 @@ host.ondblclick = () => {
   draw();
 };
 new ResizeObserver(draw).observe(host);
+export { mountDistrict } from "./district-scene.mjs";

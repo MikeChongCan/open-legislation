@@ -21,7 +21,7 @@ for row in rows:
     row.update(portraits[row['CandidateID']])
     assert (site / 'assets' / 'portraits' / (row['Bioguide'] + '.jpg')).is_file()
     entries = [x for x in receipts if x['CommitteeID'] == row['CommitteeID']]
-    for org in ('Anthropic', 'Microsoft', 'NVIDIA', 'Meta', 'a16z'):
+    for org in ('Anthropic', 'Microsoft', 'NVIDIA', 'Meta', 'a16z', 'OpenAI', 'Google'):
         for channel in ('Individual', 'PAC'):
             total = sum(int(x['USD']) for x in entries
                         if x['Organization'] == org and x['Channel'] == channel)
@@ -50,4 +50,4 @@ for spender, name in [('C00916692', 'American Mission'), ('C00923417', 'Think Bi
     paths.append(dict(id=spender, name=name, usd=sum(int(t['USD']) for t in transfers), ads=ads))
 funding = sum(int(t['USD']) for t in network if t['Source'] == 'A16Z CAPITAL MANAGEMENT LLC'
               and t['Destination'] == 'C00916114')
-(site / 'network.json').write_text(json.dumps(dict(funding=funding, paths=paths), indent=2))
+(site / 'network.json').write_text(json.dumps(dict(funding=funding, paths=paths, brockmans=sum(int(t['USD']) for t in network if t['Source'] in ('BROCKMAN, GREG','BROCKMAN, ANNA') and t['Destination']=='C00916114')), indent=2))
