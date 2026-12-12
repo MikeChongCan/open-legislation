@@ -21,7 +21,7 @@ for row in rows:
     row.update(portraits[row['CandidateID']])
     assert (site / 'assets' / 'portraits' / (row['Bioguide'] + '.jpg')).is_file()
     entries = [x for x in receipts if x['CommitteeID'] == row['CommitteeID']]
-    for org in ('Anthropic', 'Microsoft', 'NVIDIA', 'Meta', 'a16z', 'OpenAI', 'Google'):
+    for org in ('Anthropic', 'Microsoft', 'NVIDIA', 'Meta', 'a16z', 'OpenAI', 'Google', 'Amazon', 'SpaceX', 'AMD', 'Intel'):
         for channel in ('Individual', 'PAC'):
             total = sum(int(x['USD']) for x in entries
                         if x['Organization'] == org and x['Channel'] == channel)

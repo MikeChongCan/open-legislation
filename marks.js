@@ -1,6 +1,10 @@
 // One mark per company, shared by the source list and the profile diagram.
 const symbols = {
   Google: '<img alt="" src="assets/icons/google.svg">',
+  Amazon: '<img alt="" src="assets/icons/amazon.svg">',
+  SpaceX: '<img alt="" src="assets/icons/spacex.svg">',
+  AMD: '<img alt="" src="assets/icons/amd.svg">',
+  Intel: '<img alt="" src="assets/icons/intel.svg">',
   OpenAI: '<img alt="" src="assets/icons/openai.svg">',
   Anthropic: '<img alt="" src="assets/icons/anthropic.svg">',
   Microsoft: '<span class="ms"></span>',

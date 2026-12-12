@@ -585,7 +585,7 @@ dialog.card .mast h1 {
 }
 @media (min-width: 761px) {
   #sources button {
-    height: clamp(30px, 4.3vh, 43px);
+    height: clamp(26px, 3.6vh, 43px);
   }
 }
 @media (min-width: 801px) and (max-width: 1099px) {

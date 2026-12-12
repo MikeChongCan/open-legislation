@@ -13,3 +13,10 @@ Wikimedia Commons thumbnails of the linked files, displayed with circular CSS ma
 - [Sundar Pichai](https://commons.wikimedia.org/wiki/File:Sundar_Pichai_-_2023_%28cropped%29.jpg) · [Lukasz Kobus, European Commission](https://audiovisual.ec.europa.eu/en/photo-details/P-061142~2F00-14) · cropped on Commons · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Google and OpenAI marks from [Lobe Icons](https://github.com/lobehub/lobe-icons), with the OpenAI mark recolored for the dark background.
+
+- [Andy Jassy](https://commons.wikimedia.org/wiki/File:Andy_Jassy.jpg) · Lisi Mezistrano Wolf · resized · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [Elon Musk](https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg) · Gage Skidmore · cropped on Commons, resized · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [Lisa Su](https://commons.wikimedia.org/wiki/File:SXSW-2024-alih-OB7A0861-Lisa_Su_%28cropped_2%29.jpg) · Fuzheado · cropped on Commons, resized · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Lip-Bu Tan](https://commons.wikimedia.org/wiki/File:Howard_Lutnick_with_Intel_CEO_Lip-Bu_Tan_%282025%29_%28cropped3%29.jpg) · United States Department of Commerce · cropped on Commons, resized · [Public domain](https://creativecommons.org/publicdomain/mark/1.0/)
+
+Amazon, SpaceX, AMD and Intel marks from [Simple Icons 11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0/icons). Trademarks belong to their respective owners.

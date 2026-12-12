@@ -1,10 +1,10 @@
 import { elevate } from "./lift.js?v=1212e";
-import { setupBrief } from "./brief.js?v=1212e";
+import { setupBrief } from "./brief.js?v=1212g";
 import { district, activityChart } from "./district.js";
 import { policy } from "./policy.js?v=1212e";
-import { companyMark, connectMarks } from "./marks.js?v=1212d";
+import { companyMark, connectMarks } from "./marks.js?v=1212g";
 import { profileRoutes } from "./routes.js?v=1212d";
-import { leadership, drawConnections } from "./leaders.js?v=1212d";
+import { leadership, drawConnections } from "./leaders.js?v=1212g";
 import { i18n } from "./lingui.js?v=1212e";
 const t = (id, values) => i18n._(id, values);
 const label = (k) => (k === companies[0] ? t("all") : k);
@@ -17,7 +17,7 @@ import { mapCamera, switchMotion } from "./motion.js";
 const $ = (id) => document.getElementById(id);
 const [people, external, bills, statements] = await Promise.all(
   ["people.json", "network.json", "bills.json", "statements.json"].map((url) =>
-    fetch(url + "?v=1212d").then((r) => r.json()),
+    fetch(url + "?v=1212g").then((r) => r.json()),
   ),
 );
 const companies = [
@@ -29,6 +29,10 @@ const companies = [
   "NVIDIA",
   "OpenAI",
   "Google",
+  "Amazon",
+  "SpaceX",
+  "AMD",
+  "Intel",
 ];
 const dollars = (n) =>
   n.toLocaleString(i18n.locale, {
@@ -443,6 +447,10 @@ const pacIds = {
   NVIDIA: "C00960070",
   Google: "C00428623",
   Anthropic: "C00946111",
+  Amazon: "C00360354",
+  SpaceX: "C00411116",
+  AMD: "C00404483",
+  Intel: "C00125641",
 };
 const committeeLink = (id, name) =>
   `<a href="https://www.fec.gov/data/committee/${id}/?cycle=2026" target="_blank">${name} ↗</a>`;

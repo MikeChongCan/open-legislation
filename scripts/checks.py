@@ -93,7 +93,15 @@ for row in table('ledger'):
     assert row['FilingID'].isdigit()
 assert next(r for r in table('summary') if r['CandidateID']=='S0TN00169')['SpaceXPAC']=='10000'
 
+for row in table('summary'):
+    for field in ['AmazonPAC','SpaceXPAC']:
+        assert people[row['CommitteeID']][field]==row[field]
+
 for field,yes,no in [
+    ('AmazonIndividual',20500,16367),('AmazonPAC',91000,37000),
+    ('SpaceXIndividual',13200,0),('SpaceXPAC',175000,15000),
+    ('AMDIndividual',0,3000),('AMDPAC',0,0),
+    ('IntelIndividual',0,1000),('IntelPAC',18500,3500),
     ('GoogleIndividual',67880,21834),('GooglePAC',80000,75500),('OpenAIIndividual',0,8000),
     ('MetaIndividual',13582,3117),('MicrosoftIndividual',7000,33788),
     ('NVIDIAIndividual',0,2000),('AnthropicIndividual',85786,114361),
@@ -128,7 +136,9 @@ for group,label,amount in [('Y','yes',106000),('N','no',27500)]:
 for dest,label,amount in [('C00774703','cotton_joint',24000),('C00923417','think_big',24500000),('C00916692','american_mission',22500000)]:
     proofs+=proof(label,transfers(dest),amount)
 proofs+=proof('a16z_to_ltf',[int(r['USD']) for r in funds if r['Source']=='A16Z CAPITAL MANAGEMENT LLC'],50000000)
-for field,total in [('GoogleIndividual',231667),('GooglePAC',231500),('OpenAIIndividual',29250)]:
+for field,total in [('GoogleIndividual',231667),('GooglePAC',231500),('OpenAIIndividual',29250),
+                    ('AmazonIndividual',71255),('AmazonPAC',175000),('SpaceXIndividual',18457),('SpaceXPAC',249000),
+                    ('AMDIndividual',20260),('AMDPAC',2500),('IntelIndividual',5488),('IntelPAC',28500)]:
     proofs+=proof(field,[int(r[field]) for r in population if int(r[field])],total)
 proofs+=proof('brockmans_to_ltf',[int(r['USD']) for r in funds if r['Source'] in ('BROCKMAN, GREG','BROCKMAN, ANNA') and r['Destination']=='C00916114'],25000000)
 Path('Capture/OpenModels.lean').write_text(proofs+'end Capture.OpenModels\n')

@@ -27,7 +27,15 @@ const sources = [
   "a16z",
   "OpenAI",
   "Google",
+  "Amazon",
+  "SpaceX",
+  "AMD",
+  "Intel",
 ];
+assert.deepEqual(
+  [...new Set(people.flatMap((p) => p.entries.map((r) => r[1])))].sort(),
+  [...sources].sort(),
+);
 for (const locale of ["en", "zh-TW", "es", "de", "fr"]) {
   i18n.activate(locale);
   for (const p of people) {
@@ -84,7 +92,7 @@ for (const locale of ["en", "zh-TW", "es", "de", "fr"]) {
   }
 }
 console.log(
-  "Profile branches match receipts for all 77 members, eight filters and five languages.",
+  "Profile branches match receipts for all 77 members, twelve filters and five languages.",
 );
 
 import { companyBrief } from "../brief.js";
@@ -103,8 +111,16 @@ for (const source of sources) {
   const expected = people
     .filter((p) => amount(p, source) !== 0)
     .map((p) => p.Bioguide);
-  assert(
-    result.laws.includes("hr10152") || result.laws.includes("H.R. 10152"),
+  assert(expected.length > 0, source);
+  assert.equal(
+    result.laws.includes("H.R. 10152"),
+    result.matched.some(
+      (p) =>
+        ["Y", "N"].includes(p.Group) ||
+        [...bills[p.Bioguide].sponsored, ...bills[p.Bioguide].cosponsored].some(
+          ([key]) => key === "hr10152",
+        ),
+    ),
     source,
   );
   const members = (html) =>

@@ -1,6 +1,22 @@
-import { companyMark } from "./marks.js?v=1212d";
+import { companyMark } from "./marks.js?v=1212g";
 const firms = {
   Google: [["Sundar Pichai", "https://blog.google/authors/sundar-pichai/"]],
+  Amazon: [
+    [
+      "Andy Jassy",
+      "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx?ItemId=7601ef7b-4732-44e2-84ef-2cccb54ac11a",
+    ],
+  ],
+  SpaceX: [["Elon Musk", "https://ir.spacex.com/leadership/"]],
+  AMD: [
+    ["Lisa Su", "https://www.amd.com/en/corporate/leadership/lisa-su.html"],
+  ],
+  Intel: [
+    [
+      "Lip-Bu Tan",
+      "https://www.intel.com/content/www/us/en/corporate/biography/lip-bu-tan.html",
+    ],
+  ],
   OpenAI: [
     [
       "Sam Altman",

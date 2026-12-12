@@ -155,7 +155,7 @@ flowchart LR
 
 **The clearest financial overlap runs through Andreessen Horowitz (a16z).** Individuals listing the firm gave to members on both sides of an open-model vote, to TRACE sponsor Josh Gottheimer and to NVIDIA hearing participant Mike Rounds. Separately, A16Z Capital Management gave $50 million to a super PAC. Those payments went to different accounts and served different purposes. None of the filings reviewed identifies spending specifically to defeat TRACE.
 
-[77 lawmakers](data/open-models.csv) · [1,099 campaign entries](data/open-receipts.csv) · [Selected funding transfers](data/open-network.csv) · [Independent spending](data/open-spending.csv) · [Lean checks](Capture/OpenModels.lean)
+[77 lawmakers](data/open-models.csv) · [1,583 campaign entries](data/open-receipts.csv) · [Selected funding transfers](data/open-network.csv) · [Independent spending](data/open-spending.csv) · [Lean checks](Capture/OpenModels.lean)
 
 ### Three different positions
 
@@ -188,11 +188,26 @@ The same employer filter found no matches for Hugging Face, GitHub, Mozilla, Mis
 
 ### Google and OpenAI across the 77 campaigns
 
-The [438 additional receipt rows](data/open-receipts.csv) use the same December 6, 2026 FEC snapshot and [campaign-specific cutoffs](data/open-models.csv). From January 1, 2025 to each exclusive cutoff, individuals listing Google accounted for a net **$231,667** across 34 principal committees. There were 33 positive totals. Tim Scott’s [committee](https://www.fec.gov/data/committee/C00540302/) had a negative $2,000 balance in that channel. The calculation retains signed adjustments and does not classify each negative entry as a refund. [Google LLC NetPAC](https://www.fec.gov/data/committee/C00428623/?cycle=2026) gave **$231,500** across 46. The groups overlap. Individuals listing OpenAI gave **$29,250** across 11. The [committee master](https://www.fec.gov/files/bulk-downloads/2026/cm26.zip) search found no connected PAC under OpenAI or Open AI. The site leaves its PAC channel untracked. [OpenAI stated on June 1](https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/) that it had no employee-funded PAC. [Google describes NetPAC separately](https://www.google.com/publicpolicy/transparency/) from its corporate activity.
+The [438 Google and OpenAI receipt rows](data/open-receipts.csv) use the same December 6, 2026 FEC snapshot and [campaign-specific cutoffs](data/open-models.csv). From January 1, 2025 to each exclusive cutoff, individuals listing Google accounted for a net **$231,667** across 34 principal committees. There were 33 positive totals. Tim Scott’s [committee](https://www.fec.gov/data/committee/C00540302/) had a negative $2,000 balance in that channel. The calculation retains signed adjustments and does not classify each negative entry as a refund. [Google LLC NetPAC](https://www.fec.gov/data/committee/C00428623/?cycle=2026) gave **$231,500** across 46. The groups overlap. Individuals listing OpenAI gave **$29,250** across 11. The [committee master](https://www.fec.gov/files/bulk-downloads/2026/cm26.zip) search found no connected PAC under OpenAI or Open AI. The site leaves its PAC channel untracked. [OpenAI stated on June 1](https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/) that it had no employee-funded PAC. [Google describes NetPAC separately](https://www.google.com/publicpolicy/transparency/) from its corporate activity.
 
 For TRACE sponsor Josh Gottheimer the three totals were $3,300, $4,500 and $500 respectively. Original cosponsor John Moolenaar had no match in those channels. The highest OpenAI employer match went to Pete Ricketts ($9,250). Mike Rounds had the largest Google employer match ($49,400).
 
 The employer filter accepts Google and OpenAI with common corporate suffixes after removing periods, commas and spaces. It includes “Open AI” and excludes separately reported Alphabet, Google Cloud, Google DeepMind and Google Ventures. These records cannot establish direction by the companies or personal donations by their CEOs. The [two Brockman gifts](data/open-network.csv) to Leading the Future belong to a separate super PAC account. The visualization shows those individual gifts separately from OpenAI employer matches.
+
+### Amazon, SpaceX, AMD and Intel
+
+These four filters add 484 entries totaling **$570,460** across the same 77 campaigns. The figures use the December 6, 2026 bulk snapshot and cover January 1, 2025 through the day before each [campaign cutoff](data/open-models.csv). The links below open the FEC committee pages.
+
+| Organization | Individuals by reported employer | PAC | Combined |
+|---|---:|---:|---:|
+| [Amazon](https://www.fec.gov/data/committee/C00360354/) | $71,255 | $175,000 | $246,255 |
+| [SpaceX](https://www.fec.gov/data/committee/C00411116/) | $18,457 | $249,000 | $267,457 |
+| [AMD](https://www.fec.gov/data/committee/C00404483/) | $20,260 | $2,500 | $22,760 |
+| [Intel](https://www.fec.gov/data/committee/C00125641/) | $5,488 | $28,500 | $33,988 |
+
+Amazon includes Amazon.com, Amazon.com Services, Amazon Web Services and $400 reported as AWS. SpaceX includes Space Exploration Technologies. AMD includes Advanced Micro Devices. Short employer names can be ambiguous. The [ledger](data/open-receipts.csv) preserves each reported label. An employer match alone does not establish company direction or a personal gift from an executive.
+
+The PAC totals exclude memo entries marked X. For example, two $5,000 memo entries in SpaceX filing 2010854 do not increase Bill Hagerty’s $10,000 PAC total. The Amazon and SpaceX PAC figures agree with the [earlier ledger summary](data/summary.csv) for all 29 overlapping campaigns.
 
 ### The same names recur across issues
 
@@ -272,7 +287,7 @@ The [statutory model](Capture/Trace.lean) checks origin, thresholds and platform
 
 ### Interactive map
 
-The map shows all 77 campaigns on one page. It uses the seven organizations with matches in the bulk ledger. Profiles separate individuals by reported employer from tracked PACs. The report covers supplemental records separately. The first six featured members introduce the two inquiries. Other matches are ordered by amount. Selecting one organization orders the whole sample by amount.
+The map shows all 77 campaigns on one page. It uses the eleven organizations with matches in the bulk ledger. Profiles separate individuals by reported employer from tracked PACs. The report covers supplemental records separately. The first six featured members introduce the two inquiries. Other matches are ordered by amount. Selecting one organization orders the whole sample by amount.
 
 Run `python3 scripts/preview.py` to reconcile the receipts and rebuild `people.json`. Serve the repository locally with `python3 -m http.server 8000 --bind 127.0.0.1`. The static site includes a bundled renderer. To rebuild it, install `three@0.187.0` and `esbuild@0.28.2` locally and run `npx esbuild scripts/scene.mjs --bundle --format=esm --minify --outfile=scene.js`.
 
