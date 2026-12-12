@@ -276,3 +276,9 @@ Run `npm ci && npm run build` after editing the ICU messages under `locales/`. T
 Hover over a portrait or focus it with the keyboard to see links to the selected sources. A dashed line identifies an individual donor's reported employer. A solid line identifies a tracked PAC payment. A campaign can have both. The individual donor made the contribution. The employer label does not establish corporate direction. Open a profile for the amounts and FEC receipt search.
 
 The independent advertising panel shows selected 2025–26 transfers and support expenditures from sections above. Individual transfers, advertising and campaign receipts have separate totals. Rebuild `network.json` alongside `people.json` with `python3 scripts/preview.py`.
+
+### Full-screen profiles
+
+Open a portrait to see the organization's leadership, matching campaign receipts, and separate public events. The profile URL preserves the language and selected funding source. [Josh Gottheimer](https://mikechongcan.github.io/open-legislation/?lang=en#/legislators/josh-gottheimer) and [Mike Rounds](https://mikechongcan.github.io/open-legislation/?lang=en#/legislators/mike-rounds) illustrate the format. Fragment routes allow direct links on GitHub Pages without server redirects. Back and Forward navigate between the map and profiles.
+
+A portrait identifies the leader of a named organization. A dashed link shows an individual donor’s reported employer. A PAC link identifies a committee. Neither establishes a personal donation by a company officer. Public hearing participation, joint fundraising, and independent ads are displayed separately from selected receipts. All leaders and co-founders link to their official biographies. See [photo credits and licenses](assets/leaders/CREDITS.md).

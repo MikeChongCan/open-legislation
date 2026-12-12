@@ -1,3 +1,5 @@
+import { profileRoutes } from "./routes.js";
+import { leadership, drawConnections } from "./leaders.js";
 import { i18n } from "./lingui.js";
 const t = (id, values) => i18n._(id, values);
 const label = (k) => (k === companies[0] ? t("all") : k);
@@ -48,33 +50,25 @@ document.body.append(dialog);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function modal(content) {
   const profile = content.includes('class="profile"');
-  const origin = document.activeElement.getBoundingClientRect();
+
   dialog.classList.toggle("card", profile);
   dialog.style.transform = "";
   dialog.innerHTML =
     '<button id="close" aria-label="' + t("close") + '">×</button>' + content;
   if (!dialog.open) dialog.showModal();
-  if (profile && !reduced.matches) {
-    const x = origin.left + origin.width / 2 - innerWidth / 2;
-    const y = origin.top + origin.height / 2 - innerHeight / 2;
-    dialog.animate(
-      [
-        {
-          opacity: 0,
-          transform: `perspective(1150px) translate3d(${x}px,${y}px,-320px) rotateY(${x < 0 ? 68 : -68}deg) rotateX(18deg) scale(.32)`,
-        },
-        {
-          opacity: 1,
-          transform:
-            "perspective(1150px) translateZ(20px) rotateY(-3deg) rotateX(-2deg)",
-          offset: 0.78,
-        },
-        { transform: "perspective(1150px) translateZ(0)" },
-      ],
-      { duration: 490, easing: "cubic-bezier(.2,.72,.25,1)" },
-    );
+  if (profile) {
+    $("close").focus({ preventScroll: true });
+    $("close").textContent = "← " + t("backMap");
+    drawConnections(dialog);
+    $("copyProfile").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        $("copyProfile").textContent = t("copied");
+      } catch {
+        window.prompt(t("profileUrl"), location.href);
+      }
+    };
   }
-
   dialog.scrollTop = 0;
   $("close").onclick = () => dialog.close();
 }
@@ -86,7 +80,7 @@ dialog.onclick = (e) => {
   )
     dialog.close();
 };
-function detail(p) {
+function showProfile(p) {
   let entries = p.entries.filter(
     (x) => source === companies[0] || source === x[1],
   );
@@ -112,14 +106,31 @@ function detail(p) {
         `<p>${date(day)} · ${org} · ${ch === "Individual" ? t("individual") : ch} · ${dollars(+sum)}<br><a target="_blank" href="https://www.fec.gov/data/receipts/?committee_id=${p.CommitteeID}&amp;two_year_transaction_period=2026&amp;min_date=${day}&amp;max_date=${day}">${t("fec")} ${file} ↗</a></p>`,
     )
     .join("");
-  modal(`<div class="profile">${photo(p)}<div><small>${t(p.CandidateID[0] === "S" ? "senate" : "house")} / ${party(p)}</small><h2>${p.Member}</h2></div></div>
-  <p>${role}</p><small>${label(source)} / ${t("bulk")}</small><h2>${dollars(amount(p))}</h2>
-  <p>${t("committee")} · <a target="_blank" href="https://www.fec.gov/data/committee/${p.CommitteeID}/?cycle=2026">${p.CommitteeID} ↗</a><br>
-  ${t("period", { start: date("2025-01-01"), end: date(p.Before) })}</p>
+  const graph = leadership(p, {
+    t,
+    orgs: visibleSources(),
+    dollars,
+    committeeLink,
+    pacIds,
+    external,
+    locale: i18n.locale,
+  });
+  modal(`<div class="profilePage">
+  <div class="profileBar"><small>Open Legislation / ${label(source)}</small><button id="copyProfile">${t("profileUrl")} ↗</button></div>
+  <h1>${t("people")}</h1><p>${t("context")}</p>
+  <div class="graph"><svg aria-hidden="true"></svg>
+    <div class="branchesList">${graph.rows}</div>
+    <div class="profile">${photo(p)}<small>${t(p.CandidateID[0] === "S" ? "senate" : "house")} · ${party(p)}</small>
+    <h2>${p.Member}</h2><p>${role}</p><b>${dollars(amount(p))}</b>
+    <small>${label(source)} · ${t("bulk")}</small>
+    <p>${committeeLink(p.CommitteeID, p.CommitteeID)}<br>${t("period", { start: date("2025-01-01"), end: date(p.Before) })}</p></div>
+  </div>
+  <div class="eventList">${graph.events}</div>
+  <div class="receipts"><div><h2>${t("committee")}</h2>
   <div class="row labels"><span>${t("source")}</span><span>${t("individuals")}</span><span>PAC</span></div>
-  ${rows}<p>${t("note")}</p><details><summary>${t("filings")} (${entries.length})</summary>${records}</details>
-  ${connections(p)}
-  <p><a href="report.html" target="_blank">${t("read")} ↗</a></p>`);
+  ${rows}</div><div><p>${t("channels")} ${t("note")}</p>
+  <details><summary>${t("filings")} (${entries.length})</summary>${records}</details>
+  <p><a href="report.html" target="_blank">${t("read")} ↗</a> · <a href="assets/leaders/CREDITS.md" target="_blank">${t("photos")} ↗</a></p></div></div></div>`);
 }
 function directory() {
   modal(
@@ -179,28 +190,6 @@ const marks = [
   '<img src="assets/icons/meta.svg">',
   '<img src="assets/icons/nvidia.svg">',
 ];
-dialog.onpointermove = (e) => {
-  if (
-    e.pointerType !== "mouse" ||
-    reduced.matches ||
-    !dialog.classList.contains("card")
-  )
-    return;
-  const box = dialog.getBoundingClientRect();
-  const x = (e.clientX - box.left) / box.width,
-    y = (e.clientY - box.top) / box.height;
-  if (x < 0 || x > 1 || y < 0 || y > 1) {
-    dialog.style.transform = "";
-    return;
-  }
-  dialog.style.transform = `perspective(1250px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 6}deg)`;
-  dialog.style.setProperty("--light", x * 100 + "%");
-};
-dialog.onkeydown = () => {
-  dialog.style.transform = "";
-  dialog.style.setProperty("--light", "50%");
-};
-dialog.onpointerleave = () => (dialog.style.transform = "");
 const narrow = matchMedia("(max-width:760px)");
 const compact = matchMedia("(max-width:1160px)");
 function positions() {
@@ -222,7 +211,7 @@ function positions() {
 }
 function portrait(p, pos) {
   const place = pos ? `style="left:${pos[0]}%;top:${pos[1]}%"` : "";
-  return `<button data-id="${p.CandidateID}" class="node ${p.Party}" ${place}><span class="halo">${photo(p)}</span><span class="name">${p.Member}</span>${pos ? "" : "<small>" + party(p) + "</small>"}<span class="money">${amount(p) ? dollars(amount(p)) : t("none")}</span></button>`;
+  return `<button data-id="${p.CandidateID}" class="node ${p.Party}" ${place}><span class="halo">${photo(p)}</span><span class="name">${p.Member}</span>${pos ? "" : "<small>" + party(p) + "</small>"}<span class="money">${amount(p) ? dollars(amount(p)) : t(p.entries.some((e) => visibleSources().includes(e[1])) ? "zeroNet" : "none")}</span></button>`;
 }
 const traces = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 traces.id = "traces";
@@ -288,6 +277,10 @@ function render() {
         if (source === companies[i]) return;
         const play = reduced.matches ? null : switchMotion($("network"));
         source = companies[i];
+        const url = new URL(location.href);
+        if (i) url.searchParams.set("source", source);
+        else url.searchParams.delete("source");
+        history.replaceState(null, "", url);
         render();
         play?.();
         const selected = $("sources").children[i];
@@ -358,21 +351,6 @@ const committeeLink = (id, name) =>
   `<a href="https://www.fec.gov/data/committee/${id}/?cycle=2026" target="_blank">${name} ↗</a>`;
 const visibleSources = () =>
   source === companies[0] ? companies.slice(1) : [source];
-function connections(p) {
-  const paths = visibleSources()
-    .flatMap((org) =>
-      ["Individual", "PAC"].map((type) => {
-        const value = +p[org + type];
-        if (!value) return "";
-        const individual = type === "Individual";
-        return `<div class="linkRow ${individual ? "indirect" : ""}"><span>${individual ? org : committeeLink(pacIds[org], org + " PAC")}<br><small>${individual ? t("employer") : pacIds[org]}</small></span><i></i><span>${individual ? t("individuals") : "PAC"}<br>${dollars(value)}</span><i class="paid"></i><strong>${p.Member}</strong></div>`;
-      }),
-    )
-    .join("");
-  return paths
-    ? `<div class="links"><p>${t("channels")}</p>${paths}</div>`
-    : "";
-}
 function ads() {
   const panel = $("outside");
   panel.hidden = source !== companies[0] && source !== "a16z";
@@ -451,6 +429,19 @@ let initial = new URLSearchParams(location.search).get("lang");
 try {
   initial ||= localStorage.getItem("language");
 } catch {}
+const selectedSource = new URLSearchParams(location.search).get("source");
+if (companies.includes(selectedSource)) source = selectedSource;
 activate(initial || "en");
 
 narrow.onchange = compact.onchange = render;
+const detail = profileRoutes({
+  people,
+  dialog,
+  show: showProfile,
+  locale: () => i18n.locale,
+  source: () => source,
+  selectSource: (name) => {
+    source = companies.includes(name) ? name : companies[0];
+    render();
+  },
+});
