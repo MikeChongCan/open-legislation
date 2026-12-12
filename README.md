@@ -2,7 +2,7 @@
 
 **United States · December 12, 2026 · All amounts in US dollars**
 
-[Explore the interactive campaign map](https://open-legislation.realmikechong.com/) · [Read the full report](https://open-legislation.realmikechong.com/report.html)
+[Explore the interactive campaign map](https://open-legislation.infoflow.app/) · [Read the full report](https://open-legislation.infoflow.app/report.html)
 
 Rep. **John Moolenaar** connects the two inquiries. He helped lead the House investigation of NVIDIA and cosponsored a bill to require registration for some AI model downloads. Two donors who listed Anthropic as their employer each gave $7,000 to both Moolenaar and Sen. Mike Rounds on matching dates.
 
@@ -288,7 +288,7 @@ The second tab links the TRACE Act, the [June 4 discussion draft of the Great Am
 
 ### Languages and funding links
 
-English is the default HTML language. Select English, Traditional Chinese, Spanish, German or French in the header. The selection stays in the URL and browser storage. Use [Traditional Chinese](https://open-legislation.realmikechong.com/?lang=zh-TW), [Spanish](https://open-legislation.realmikechong.com/?lang=es), [German](https://open-legislation.realmikechong.com/?lang=de) or [French](https://open-legislation.realmikechong.com/?lang=fr) for a direct link. The research report and source files remain in English.
+English is the default HTML language. Select English, Traditional Chinese, Spanish, German or French in the header. The selection stays in the URL and browser storage. Use [Traditional Chinese](https://open-legislation.infoflow.app/?lang=zh-TW), [Spanish](https://open-legislation.infoflow.app/?lang=es), [German](https://open-legislation.infoflow.app/?lang=de) or [French](https://open-legislation.infoflow.app/?lang=fr) for a direct link. The research report and source files remain in English.
 
 Run `npm ci && npm run build` after editing the ICU messages under `locales/`. This checks keys and placeholders and bundles the Lingui runtime and catalogs into `lingui.js` for static hosting.
 
@@ -298,7 +298,7 @@ The independent advertising panel shows selected 2025–26 transfers and support
 
 ### Full-screen profiles
 
-Open a portrait to see the organization's leadership, matching campaign receipts, and separate public events. The profile URL preserves the language and selected funding source. [Josh Gottheimer](https://open-legislation.realmikechong.com/legislators/josh-gottheimer/) and [Mike Rounds](https://open-legislation.realmikechong.com/legislators/mike-rounds/) illustrate the format. Static profile URLs provide Open Graph and X previews while preserving old fragment links. After changing the page shell, roster, portraits or domain, run `npm run social` with Chrome installed. This regenerates the static profile pages and 1200 × 630 JPEG cards. All language and funding filters share the same English preview for each legislator. Back and Forward navigate between the map and profiles.
+Open a portrait to see the organization's leadership, matching campaign receipts, and separate public events. The profile URL preserves the language and selected funding source. [Josh Gottheimer](https://open-legislation.infoflow.app/legislators/josh-gottheimer/) and [Mike Rounds](https://open-legislation.infoflow.app/legislators/mike-rounds/) illustrate the format. Static profile URLs provide Open Graph and X previews while preserving old fragment links. After changing the page shell, roster, portraits or domain, run `npm run social` with Chrome installed. This regenerates the static profile pages and 1200 × 630 JPEG cards. All language and funding filters share the same English preview for each legislator. Back and Forward navigate between the map and profiles.
 
 A portrait identifies the leader of a named organization. A dashed link shows an individual donor’s reported employer. A PAC link identifies a committee. Neither establishes a personal donation by a company officer. Public hearing participation, joint fundraising, and independent ads are displayed separately from selected receipts. All leaders and co-founders link to their official biographies. See [photo credits and licenses](assets/leaders/CREDITS.md).
 

@@ -185,7 +185,7 @@ export function art(person, portrait) {
     </header>
     ${home ? capitol : ""}
     ${content}
-    <footer>open-legislation.realmikechong.com</footer>
+    <footer>open-legislation.infoflow.app</footer>
   </main>
 </body>
 </html>`;
