@@ -9,6 +9,8 @@
 
 /scene.js linguist-generated=true -whitespace
 
+/analytics.js linguist-generated=true
+
 /lingui.js linguist-generated=true
 
 /legislators/** linguist-generated=true

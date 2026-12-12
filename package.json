@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/localize.mjs",
     "social": "node scripts/social.mjs",
-    "relief": "esbuild scripts/scene.mjs --bundle --minify --format=esm --outfile=scene.js"
+    "relief": "esbuild scripts/scene.mjs --bundle --minify --format=esm --outfile=scene.js",
+    "analytics": "esbuild scripts/analytics.mjs --bundle --minify --format=esm --outfile=analytics.js"
   },
   "dependencies": {
     "@lingui/core": "6.13.0",
