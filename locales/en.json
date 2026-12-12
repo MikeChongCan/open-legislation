@@ -92,5 +92,18 @@
   "career": "Background",
   "statementNote": "English summary · Source",
   "topicScope": "AI, chips and export controls · title matches",
-  "monthly": "Monthly net receipts"
+  "monthly": "Monthly net receipts",
+  "briefTakes": "Statements",
+  "briefBills": "Bills & drafts",
+  "briefScope": "{n} campaigns with nonzero net receipts. Employer and PAC records do not imply endorsement.",
+  "mentionsFirm": "Names this company",
+  "draft": "Discussion draft",
+  "draftReleased": "Released draft",
+  "voteDate": "Committee vote",
+  "introduced": "Introduced",
+  "briefCo": "Cosponsor",
+  "traceBrief": "Would require registration to upload or download certain foreign AI models and tools.",
+  "draftBrief": "Proposes federal rules for frontier AI, workforce protections and national security.",
+  "openBrief": "Promotes US open models. Section 4 gives no authority to ban or restrict them.",
+  "senateBrief": "Would direct Commerce to support adoption of US open AI models."
 }

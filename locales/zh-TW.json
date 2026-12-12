@@ -92,5 +92,18 @@
   "career": "個人背景",
   "statementNote": "英文摘要 · 來源",
   "topicScope": "AI、晶片及出口管制 · 標題比對",
-  "monthly": "每月淨收款"
+  "monthly": "每月淨收款",
+  "briefTakes": "公開表態",
+  "briefBills": "法案與草案",
+  "briefScope": "{n} 個競選委員會的淨額非零。雇主及 PAC 紀錄不代表背書。",
+  "mentionsFirm": "提及此公司",
+  "draft": "討論草案",
+  "draftReleased": "發布草案",
+  "voteDate": "委員會表決",
+  "introduced": "正式提案",
+  "briefCo": "共同提案人",
+  "traceBrief": "擬要求使用者在上傳或下載特定外國 AI 模型和工具前完成登記。",
+  "draftBrief": "提議建立涵蓋前沿 AI、勞工保障與國家安全的聯邦制度。",
+  "openBrief": "鼓勵採用美國開放模型。第 4 條未授權禁止或限制這些模型。",
+  "senateBrief": "擬要求商務部協助推廣美國開放 AI 模型。"
 }

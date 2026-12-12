@@ -1,9 +1,11 @@
+import { elevate } from "./lift.js?v=1212e";
+import { setupBrief } from "./brief.js?v=1212e";
 import { district, activityChart } from "./district.js";
-import { policy } from "./policy.js?v=1212d";
+import { policy } from "./policy.js?v=1212e";
 import { companyMark, connectMarks } from "./marks.js?v=1212d";
 import { profileRoutes } from "./routes.js?v=1212d";
 import { leadership, drawConnections } from "./leaders.js?v=1212d";
-import { i18n } from "./lingui.js?v=1212d";
+import { i18n } from "./lingui.js?v=1212e";
 const t = (id, values) => i18n._(id, values);
 const label = (k) => (k === companies[0] ? t("all") : k);
 const date = (value) =>
@@ -54,7 +56,28 @@ const dialog = document.createElement("dialog");
 document.body.append(dialog);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const flyMarks = connectMarks(dialog, $("sources"), reduced);
+let origin = null,
+  releaseLift;
+function openFrom(person, button) {
+  const rect = button.querySelector("img")?.getBoundingClientRect();
+  origin = rect;
+  try {
+    detail(person);
+  } finally {
+    origin = null;
+  }
+}
+function clearLift() {
+  releaseLift?.();
+  releaseLift = null;
+  dialog.classList.remove("lifting");
+}
+dialog.addEventListener("close", () => {
+  if (!dialog.open) clearLift();
+});
+reduced.addEventListener("change", clearLift);
 function modal(content) {
+  clearLift();
   const incoming = !dialog.open && !firstLoad;
 
   const profile = content.includes('class="profile"');
@@ -69,7 +92,11 @@ function modal(content) {
     $("close").focus({ preventScroll: true });
     $("close").textContent = "← " + t("backMap");
     drawConnections(dialog);
-    flyMarks(incoming);
+    flyMarks(incoming || !!origin);
+    if (origin && !reduced.matches) {
+      dialog.classList.add("lifting");
+      releaseLift = elevate(dialog, origin, reduced);
+    }
     $("copyProfile").onclick = async () => {
       try {
         await navigator.clipboard.writeText(location.href);
@@ -156,12 +183,10 @@ function showProfile(p) {
   <p><a href="report.html" target="_blank">${t("read")} ↗</a> · <a href="assets/leaders/CREDITS.md" target="_blank">${t("photos")} ↗</a></p></div></div>${record.bills}</div>${record.bio}</div></div>`);
   district(dialog, p, bills[p.Bioguide].district).catch(console.warn);
   $("moneyJump").onclick = () => {
-    dialog
-      .querySelector(".finance")
-      .scrollIntoView({
-        block: "start",
-        behavior: reduced.matches ? "instant" : "smooth",
-      });
+    dialog.querySelector(".finance").scrollIntoView({
+      block: "start",
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
   };
   $("billJump").onclick = () => {
     const list = $("billList").querySelector("details");
@@ -200,7 +225,7 @@ function directory() {
         )
         .join("") || `<p>${t("none")}</p>`;
     Array.from($("list").children).forEach(
-      (b, i) => (b.onclick = () => rows[i] && detail(rows[i])),
+      (b, i) => (b.onclick = () => rows[i] && openFrom(rows[i], b)),
     );
   };
   $("query").oninput = show;
@@ -209,6 +234,7 @@ function directory() {
 }
 $("search").onclick = $("directory").onclick = directory;
 document.onkeydown = (e) => {
+  if (e.key === "Escape" && !dialog.open && !$("brief").hidden) closeBrief();
   if (e.key === "/" && !dialog.open) {
     e.preventDefault();
     directory();
@@ -226,7 +252,11 @@ import("./scene.js?v=1212d").catch(console.warn);
 const narrow = matchMedia("(max-width:760px)");
 const compact = matchMedia("(max-width:1160px)");
 function positions() {
-  const cols = narrow.matches ? 3 : compact.matches ? 4 : 5;
+  const cols = narrow.matches
+    ? 3
+    : compact.matches || (!$("brief").hidden && innerWidth < 1590)
+      ? 4
+      : 5;
   const row = (y) =>
     Array.from({ length: cols }, (_, i) => [((i + 0.5) * 100) / cols, y]);
   const sides = narrow.matches
@@ -278,9 +308,34 @@ new MutationObserver(() => trace()).observe($("network"), {
   attributes: true,
   attributeFilter: ["style"],
 });
+let briefClosed = false;
+function closeBrief() {
+  briefClosed = true;
+  updateBrief(null);
+  trace();
+  renderMap();
+  $("sources")
+    .querySelector('[aria-pressed="true"]')
+    .focus({ preventScroll: true });
+}
+const updateBrief = setupBrief($("brief"), {
+  t,
+  people,
+  bills,
+  statements,
+  amount,
+  dollars,
+  date,
+  open: openFrom,
+  close: closeBrief,
+});
 function render() {
   trace();
   ads();
+  updateBrief(!briefClosed && source !== companies[0] ? source : null);
+  renderMap();
+}
+function renderMap() {
   const pool = people.slice().sort((a, b) => amount(b) - amount(a));
   const first =
     source === companies[0]
@@ -293,7 +348,13 @@ function render() {
   $("sources").innerHTML = companies
     .map(
       (k, i) =>
-        '<button aria-pressed="' +
+        "<button " +
+        (i
+          ? 'aria-controls="brief" aria-expanded="' +
+            (source === k && !$("brief").hidden) +
+            '" '
+          : "") +
+        'aria-pressed="' +
         (source === k) +
         '">' +
         companyMark(k) +
@@ -306,7 +367,8 @@ function render() {
   Array.from($("sources").children).forEach(
     (b, i) =>
       (b.onclick = () => {
-        if (source === companies[i]) return;
+        if (source === companies[i] && (!i || !briefClosed)) return;
+        briefClosed = false;
         const play = reduced.matches ? null : switchMotion($("network"));
         source = companies[i];
         const url = new URL(location.href);
@@ -353,7 +415,7 @@ function render() {
   document.querySelectorAll(".node").forEach((b, i) => {
     b.onclick = () => {
       b.focus({ preventScroll: true });
-      detail(sorted[i]);
+      openFrom(sorted[i], b);
     };
     if (i >= top.length) return;
     const highlight = (active) => {
@@ -407,13 +469,14 @@ function ads() {
    )
    .join("")}</div>
  <a href="data/open-network.csv">${t("transfers")} · CSV</a>　<a href="data/open-spending.csv">${t("adFiles")} · CSV</a>`;
-  panel
-    .querySelectorAll(".ad")
-    .forEach(
-      (b) =>
-        (b.onclick = () =>
-          detail(people.find((p) => p.CandidateID === b.dataset.person))),
-    );
+  panel.querySelectorAll(".ad").forEach(
+    (b) =>
+      (b.onclick = () =>
+        openFrom(
+          people.find((p) => p.CandidateID === b.dataset.person),
+          b,
+        )),
+  );
 }
 function activate(locale) {
   if (!Array.from($("language").options).some((o) => o.value === locale))
@@ -471,6 +534,7 @@ if (companies.includes(selectedSource)) source = selectedSource;
 activate(initial || "en");
 
 narrow.onchange = compact.onchange = render;
+matchMedia("(max-width:1589px)").onchange = renderMap;
 let firstLoad = true;
 const detail = profileRoutes({
   people,

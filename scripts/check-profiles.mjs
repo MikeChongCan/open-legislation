@@ -86,3 +86,34 @@ for (const locale of ["en", "zh-TW", "es", "de", "fr"]) {
 console.log(
   "Profile branches match receipts for all 77 members, eight filters and five languages.",
 );
+
+import { companyBrief } from "../brief.js";
+for (const source of sources) {
+  const amount = (p, s) => +p[s + "Individual"] + Number(p[s + "PAC"] || 0);
+  const result = companyBrief({
+    source,
+    people,
+    bills,
+    statements,
+    t: (key) => key,
+    dollars: String,
+    date: String,
+    amount,
+  });
+  const expected = people
+    .filter((p) => amount(p, source) !== 0)
+    .map((p) => p.Bioguide);
+  assert(
+    result.laws.includes("hr10152") || result.laws.includes("H.R. 10152"),
+    source,
+  );
+  const members = (html) =>
+    Array.from(html.matchAll(/data-bio="(\w+)"/g), (m) => m[1]);
+  assert.deepEqual(members(result.positions).sort(), expected.sort());
+  assert(members(result.laws).every((key) => expected.includes(key)));
+  if (source === "OpenAI") {
+    assert(result.laws.includes("Great American AI Act"));
+    assert(result.laws.includes("TRACE Act"));
+    assert(!result.laws.includes("Moolenaar"));
+  }
+}

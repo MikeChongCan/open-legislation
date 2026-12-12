@@ -92,5 +92,18 @@
   "career": "Parcours",
   "statementNote": "Résumé en anglais · Source",
   "topicScope": "IA, puces et contrôles des exportations · titres",
-  "monthly": "Recettes nettes mensuelles"
+  "monthly": "Recettes nettes mensuelles",
+  "briefTakes": "Déclarations",
+  "briefBills": "Textes et projets",
+  "briefScope": "{n} campagnes au solde non nul. Les mentions d’employeurs et de PAC ne prouvent aucun soutien politique.",
+  "mentionsFirm": "Cite cette entreprise",
+  "draft": "Avant-projet",
+  "draftReleased": "Publication du texte",
+  "voteDate": "Vote en commission",
+  "introduced": "Dépôt",
+  "briefCo": "Cosignataire",
+  "traceBrief": "Imposerait une inscription pour publier ou télécharger certains modèles et outils d’IA étrangers.",
+  "draftBrief": "Propose des règles fédérales sur les IA avancées, la protection des travailleurs et la sécurité nationale.",
+  "openBrief": "Soutient les modèles ouverts américains. L’article 4 ne permet ni interdiction ni restriction.",
+  "senateBrief": "Chargerait le département du Commerce de promouvoir les modèles ouverts américains."
 }

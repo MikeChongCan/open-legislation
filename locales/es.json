@@ -92,5 +92,18 @@
   "career": "Trayectoria",
   "statementNote": "Resumen en inglés · Fuente",
   "topicScope": "IA, chips y controles de exportación · títulos",
-  "monthly": "Ingresos netos mensuales"
+  "monthly": "Ingresos netos mensuales",
+  "briefTakes": "Declaraciones",
+  "briefBills": "Proyectos y borradores",
+  "briefScope": "{n} campañas con saldo neto distinto de cero. El empleador y el PAC no implican aval.",
+  "mentionsFirm": "Menciona la empresa",
+  "draft": "Borrador",
+  "draftReleased": "Publicó el borrador",
+  "voteDate": "Voto en comisión",
+  "introduced": "Presentado",
+  "briefCo": "Copatrocinador",
+  "traceBrief": "Exigiría registrarse para subir o descargar ciertos modelos y herramientas extranjeros de IA.",
+  "draftBrief": "Propone normas federales para la IA avanzada, la protección laboral y la seguridad nacional.",
+  "openBrief": "Promueve modelos abiertos de EE. UU. La sección 4 no autoriza prohibirlos ni restringirlos.",
+  "senateBrief": "Encargaría al Departamento de Comercio impulsar modelos abiertos de IA de EE. UU."
 }

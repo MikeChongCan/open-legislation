@@ -155,7 +155,7 @@ flowchart LR
 
 **The clearest financial overlap runs through Andreessen Horowitz (a16z).** Individuals listing the firm gave to members on both sides of an open-model vote, to TRACE sponsor Josh Gottheimer and to NVIDIA hearing participant Mike Rounds. Separately, A16Z Capital Management gave $50 million to a super PAC. Those payments went to different accounts and served different purposes. None of the filings reviewed identifies spending specifically to defeat TRACE.
 
-[77 lawmakers](data/open-models.csv) · [661 campaign entries](data/open-receipts.csv) · [Selected funding transfers](data/open-network.csv) · [Independent spending](data/open-spending.csv) · [Lean checks](Capture/OpenModels.lean)
+[77 lawmakers](data/open-models.csv) · [1,099 campaign entries](data/open-receipts.csv) · [Selected funding transfers](data/open-network.csv) · [Independent spending](data/open-spending.csv) · [Lean checks](Capture/OpenModels.lean)
 
 ### Three different positions
 
@@ -277,6 +277,14 @@ The map shows all 77 campaigns on one page. It uses the seven organizations with
 Run `python3 scripts/preview.py` to reconcile the receipts and rebuild `people.json`. Serve the repository locally with `python3 -m http.server 8000 --bind 127.0.0.1`. The static site includes a bundled renderer. To rebuild it, install `three@0.187.0` and `esbuild@0.28.2` locally and run `npx esbuild scripts/scene.mjs --bundle --format=esm --minify --outfile=scene.js`.
 
 The [Rail Island Capitol](https://factory.railisland.com/model/proc-building-us-capitol/) is CC0. [Congressional portraits](https://github.com/unitedstates/images) are mapped by Bioguide ID in [portraits.csv](data/portraits.csv). Street geometry comes from [DC GIS](https://opendata.dc.gov/). The map uses Three.js, Simple Icons, Inter, Source Serif 4 and IBM Plex Mono. Licenses are under `assets/`.
+
+### Company sidebar
+
+Select a company to open its policy sidebar. Close it to keep the filter, select the same company to reopen it, or choose All sources to reset. The two totals split self-reported employers and tracked PACs. A dash means the PAC is untracked. The list includes campaigns with nonzero net amounts, including negative adjustments. Member amounts use the cutoff for that campaign.
+
+Statements that explicitly name the company in the displayed summary appear first. Other AI and oversight records follow, then other policy topics. Each group is sorted by net amount. The selection describes lawmakers with matching receipts. It does not establish that a lawmaker was speaking about that donor, that the donor supported the bill, or that funds influenced a decision.
+
+The second tab links the TRACE Act, the [June 4 discussion draft of the Great American AI Act](https://trahan.house.gov/news/documentsingle.aspx?DocumentID=3783), the September committee vote on H.R. 10152 and the Senate companion S. 5896 when a matching member participated. The draft label refers to that release. It does not indicate a floor vote. Click a member for the full profile and filing dates.
 
 ### Languages and funding links
 

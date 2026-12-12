@@ -92,5 +92,18 @@
   "career": "Werdegang",
   "statementNote": "Englische Zusammenfassung · Quelle",
   "topicScope": "KI, Chips und Exportkontrollen · Titelsuche",
-  "monthly": "Monatliche Nettoeinnahmen"
+  "monthly": "Monatliche Nettoeinnahmen",
+  "briefTakes": "Aussagen",
+  "briefBills": "Gesetzentwürfe",
+  "briefScope": "{n} Kampagnen mit Nettobetrag ungleich null. Arbeitgeber- und PAC-Angaben belegen keine Zustimmung.",
+  "mentionsFirm": "Nennt diese Firma",
+  "draft": "Diskussionsentwurf",
+  "draftReleased": "Entwurf veröffentlicht",
+  "voteDate": "Ausschussvotum",
+  "introduced": "Eingebracht",
+  "briefCo": "Mitunterzeichner",
+  "traceBrief": "Für den Upload und Download bestimmter ausländischer KI-Modelle und Werkzeuge wäre eine Registrierung nötig.",
+  "draftBrief": "Schlägt Bundesregeln für fortgeschrittene KI, Beschäftigtenschutz und nationale Sicherheit vor.",
+  "openBrief": "Fördert offene US-Modelle. Abschnitt 4 erlaubt keine Verbote oder Beschränkungen.",
+  "senateBrief": "Das Handelsministerium soll die Nutzung offener US-KI-Modelle fördern."
 }

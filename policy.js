@@ -99,7 +99,7 @@ export function policy(p, b, s, t, date, role) {
       : p.State +
         "–" +
         (b.district ? String(b.district).padStart(2, "0") : "AL");
-  const mast = `<div class="mast"><div><small>${chamber} / ${p.Party === "REP" ? t("rep") : t("dem")} · ${tag}</small><h1>${p.Member}</h1></div><strong>${role}</strong></div>`;
+  const mast = `<div class="mast"><img alt="" src="assets/portraits/${p.Bioguide}.jpg"><div><small>${chamber} / ${p.Party === "REP" ? t("rep") : t("dem")} · ${tag}</small><h1>${p.Member}</h1></div><strong>${role}</strong></div>`;
   const top = `<section class="policyTop">
  <article><small>${s.other ? t("related") : t("viewpoint")}</small><p lang="en">${safe(summary)}</p></article>
  <article><small>${t("bills")} · ${b.sponsored.length}</small><ul>${billEntry(bill, date)}</ul><button id="billJump">${t("allBills")} ↓</button></article>
